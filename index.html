@@ -14,13 +14,14 @@
 @media(max-width:800px){.promo-grid{grid-template-columns:1fr;gap:18px}.promo-section{padding:30px 14px}.promo-caption h3{font-size:20px}}
 @media(max-width:800px){header{height:72px}.brand img{width:145px}.menu-toggle{display:block}.nav{display:none;position:absolute;top:72px;left:0;right:0;background:#fffdf9;padding:15px 24px 22px;flex-direction:column;align-items:flex-start;gap:8px;box-shadow:0 10px 15px #0001}.nav.open{display:flex}.head-actions{margin-left:auto}.hero{height:380px}.hero-copy{margin-left:9%;max-width:72%}.hero h1{font-size:43px}.hero p{font-size:17px}.benefits{justify-content:center;gap:18px 28px}.categories,.products{grid-template-columns:repeat(2,1fr)}.category img{height:160px}.product img{height:180px}.about{grid-template-columns:1fr}.about-photo{min-height:220px}.marketplaces{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:430px){.announcement{height:30px}.hero{min-height:340px;height:340px}.hero-copy{max-width:78%}.hero h1{font-size:36px}.hero p{font-size:15px}.arrow{width:32px;height:32px;font-size:20px}.prev{left:8px}.next{right:8px}.section{padding:32px 14px}.section-title{font-size:25px;gap:12px}.section-title:before,.section-title:after{width:9vw}.category img{height:130px}.category{font-size:12px}.product img{height:145px}.product h3{font-size:12px}.benefit{font-size:11px}.benefit i{font-size:20px}.footer-grid{gap:22px 14px}.footer-logo{width:135px}}
 
-/* Chibi banner: görselin tamamını, üzerindeki yazılarla birlikte göster */
-.hero{height:clamp(320px,34vw,600px);min-height:320px}
-.slide{background-size:cover;background-repeat:no-repeat;background-position:center}
-.slide.chibi-slide{background-color:#fbf4eb;background-size:cover;background-position:center}
-.slide.chibi-slide:before{display:none}
-@media(max-width:800px){.hero{height:360px;min-height:360px}}
-@media(max-width:430px){.hero{height:300px;min-height:300px}}
+/* Bannerlar: 1920x600 (16:5) oranına göre, kırpılmadan ve puslu katman olmadan gösterilir */
+.hero{width:100%;height:auto;aspect-ratio:16/5;min-height:0;max-height:none;position:relative;overflow:hidden;background:#fbf7f1}
+.slide{inset:0;background-size:100% 100%;background-repeat:no-repeat;background-position:center;}
+.slide:before{content:none !important;display:none !important;background:none !important}
+.slide.chibi-slide{background-color:#fbf7f1;background-size:100% 100%;background-position:center;background-repeat:no-repeat}
+.hero-copy{display:none}
+@media(max-width:800px){.hero{height:auto;min-height:0;aspect-ratio:16/5}}
+@media(max-width:430px){.hero{height:auto;min-height:0;aspect-ratio:16/5}.arrow{width:30px;height:30px}.dots{bottom:7px}}
 </style></head><body>
 <div class="announcement"><div class="ticker"><span>Türkiye'nin Her Yerine Hızlı Kargo</span><span>Özgün Tasarımlar</span><span>Özenli Üretim</span><span>AYS CONCEPT</span><span>Yaşam Alanlarınıza Şık Dokunuşlar</span></div></div>
 <header><a class="brand" href="#anasayfa"><img src="ays-concept-logo.png" alt="AYS CONCEPT"></a><button class="menu-toggle" aria-label="Menüyü aç" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button><nav class="nav"><a href="#anasayfa">⌂ &nbsp;Ana Sayfa</a><a href="#kategoriler">▦ &nbsp;Ürünler⌄</a><a href="#ozel-tasarimlar">✧ &nbsp;Özel Tasarımlar</a><a href="#hakkimizda">♧ &nbsp;Hakkımızda</a><a href="#iletisim">✉ &nbsp;İletişim</a></nav><div class="head-actions"><a href="https://www.instagram.com/ays.concept_/" target="_blank" aria-label="Instagram">◎</a><a href="#kategoriler" aria-label="Ara">⌕</a></div></header>
