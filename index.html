@@ -13,47 +13,35 @@
 .promo-caption p{font-size:14px;line-height:1.6;color:#6d5948;margin:0}
 @media(max-width:800px){.promo-grid{grid-template-columns:1fr;gap:18px}.promo-section{padding:30px 14px}.promo-caption h3{font-size:20px}}
 @media(max-width:800px){header{height:72px}.brand img{width:145px}.menu-toggle{display:block}.nav{display:none;position:absolute;top:72px;left:0;right:0;background:#fffdf9;padding:15px 24px 22px;flex-direction:column;align-items:flex-start;gap:8px;box-shadow:0 10px 15px #0001}.nav.open{display:flex}.head-actions{margin-left:auto}.hero{height:380px}.hero-copy{margin-left:9%;max-width:72%}.hero h1{font-size:43px}.hero p{font-size:17px}.benefits{justify-content:center;gap:18px 28px}.categories,.products{grid-template-columns:repeat(2,1fr)}.category img{height:160px}.product img{height:180px}.about{grid-template-columns:1fr}.about-photo{min-height:220px}.marketplaces{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:430px){.announcement{height:30px}.hero{min-height:340px;height:340px}.hero-copy{max-width:78%}.hero h1{font-size:36px}.hero p{font-size:15px}.arrow{width:32px;height:32px;font-size:20px}.prev{left:8px}.next{right:8px}.section{padding:32px 14px}.section-title{font-size:25px;gap:12px}.section-title:before,.section-title:after{width:9vw}.category img{height:130px}.category{font-size:12px}.product img{height:145px}.product h3{font-size:12px}.benefit{font-size:11px}.benefit i{font-size:20px}.footer-grid{gap:22px 14px}.footer-logo{width:135px}}
+
+/* Chibi banner: görselin tamamını, üzerindeki yazılarla birlikte göster */
+.hero{height:clamp(220px,33.333vw,520px);min-height:220px}
+.slide.chibi-slide{background-color:#fbf4eb;background-size:contain;background-repeat:no-repeat;background-position:center}
+.slide.chibi-slide:before{display:none}
+@media(max-width:800px){.hero{height:220px;min-height:220px}}
+@media(max-width:430px){.hero{height:200px;min-height:200px}}
 </style></head><body>
 <div class="announcement"><div class="ticker"><span>Türkiye'nin Her Yerine Hızlı Kargo</span><span>Özgün Tasarımlar</span><span>Özenli Üretim</span><span>AYS CONCEPT</span><span>Yaşam Alanlarınıza Şık Dokunuşlar</span></div></div>
 <header><a class="brand" href="#anasayfa"><img src="ays-concept-logo.png" alt="AYS CONCEPT"></a><button class="menu-toggle" aria-label="Menüyü aç" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button><nav class="nav"><a href="#anasayfa">⌂ &nbsp;Ana Sayfa</a><a href="#kategoriler">▦ &nbsp;Ürünler⌄</a><a href="#ozel-tasarimlar">✧ &nbsp;Özel Tasarımlar</a><a href="#hakkimizda">♧ &nbsp;Hakkımızda</a><a href="#iletisim">✉ &nbsp;İletişim</a></nav><div class="head-actions"><a href="https://www.instagram.com/ays.concept_/" target="_blank" aria-label="Instagram">◎</a><a href="#kategoriler" aria-label="Ara">⌕</a></div></header>
 <main id="anasayfa"><section class="hero" aria-label="Öne çıkan banner">
-
-  <div class="slide active" style="background-image:url('09_kisisellestirilmis_3d_tasarim.png')">
-    <div class="hero-copy">
-      <div class="eyebrow">AYS CONCEPT • KİŞİYE ÖZEL TASARIM</div>
-      <h1>Fotoğrafınızdan<br>3D Tasarıma</h1>
-      <p>Size özel hatıralar ve kişiselleştirilmiş tasarımlar</p>
-      <a class="btn" href="#ozel-tasarimlar">Tasarımları Keşfet <span>›</span></a>
-    </div>
+<div class="slide chibi-slide active" style="background-image:url('11_chibi_cift_figuru_banner.png')" role="img" aria-label="Fotoğrafınızdan kişiye özel Chibi çift figürü; 15 cm ve 18 cm seçenekleri"></div>
+<div class="slide" style="background-image:url('07_ev_dekorasyonu_banner.jpg')"><div class="hero-copy"><div class="eyebrow">YAŞAM ALANLARINIZA</div><h1>Şıklık ve<br>Sıcaklık Katın</h1><p>Evinize ilham veren dekoratif detaylar</p><a class="btn" href="#kategoriler">Koleksiyonu Keşfet <span>›</span></a></div></div>
+<div class="slide" style="background-image:url('08_hediye_banner.jpg')"><div class="hero-copy"><div class="eyebrow">SEVDİKLERİNİZE</div><h1>Özel Hediye<br>Fikirleri</h1><p>Her ana anlam katan küçük mutluluklar</p><a class="btn" href="#magazalar">Alışverişe Başla <span>›</span></a></div></div>
+<button class="arrow prev" aria-label="Önceki banner" onclick="moveSlide(-1)">‹</button><button class="arrow next" aria-label="Sonraki banner" onclick="moveSlide(1)">›</button><div class="dots"><button class="active" aria-label="1. banner" onclick="showSlide(0)"></button><button aria-label="2. banner" onclick="showSlide(1)"></button><button aria-label="3. banner" onclick="showSlide(2)"></button></div></section>
+<div class="benefits"><div class="benefit"><i>✧</i>Özgün Tasarımlar</div><div class="benefit"><i>▧</i>3D Baskı Teknolojisi</div><div class="benefit"><i>♧</i>Güvenli Alışveriş</div><div class="benefit"><i>♧</i>Hızlı Kargo</div><div class="benefit"><i>♧</i>Destek & İletişim</div></div>
+<section class="section" id="kategoriler"><h2 class="section-title">Kategorilerimiz</h2><div class="categories"><a class="category" href="#urunler"><img src="02_yilbasi_susleri.jpg" alt="Yılbaşı dekorasyonları"><div class="category-name"><b>♧</b> Yılbaşı Dekorasyonları</div></a><a class="category" href="#urunler"><img src="04_vazo_dekor.jpg" alt="Vazo ve objeler"><div class="category-name"><b>♧</b> Vazo ve Objeler</div></a><a class="category" href="#urunler"><img src="03_dekoratif_objeler.jpg" alt="Aydınlatma ürünleri"><div class="category-name"><b>♧</b> Aydınlatma Ürünleri</div></a><a class="category" href="#urunler"><img src="05_hediye_fikirleri.jpg" alt="Hediye fikirleri"><div class="category-name"><b>♧</b> Hediye Fikirleri</div></a></div></section>
+<section class="promo-section" id="ozel-tasarimlar" aria-label="Özel tasarım ve STEM projeleri">
+  <h2 class="section-title">Tasarım ve Üretim Atölyemiz</h2>
+  <div class="promo-grid">
+    <a class="promo-card" href="https://www.instagram.com/ays.concept_/" target="_blank" rel="noopener">
+      <img src="09_kisisellestirilmis_3d_tasarim.png" alt="Fotoğraftan yüz detayı olmayan kişiselleştirilmiş 3D tasarım ürünleri">
+      <div class="promo-caption"><h3>Fotoğrafınızdan 3D Tasarıma</h3><p>Size özel hatıra ve tasarımlar için bizimle iletişime geçin</p></div>
+    </a>
+    <a class="promo-card" href="https://www.instagram.com/ays.concept_/" target="_blank" rel="noopener">
+      <img src="10_egitici_stem_projeleri.png" alt="Arduino projeleri, STEM eğitim setleri ve eğitici oyuncaklar">
+      <div class="promo-caption"><h3>Eğitici Oyuncaklar ve STEM</h3><p>Arduino projeleri, yaratıcı oyuncaklar ve 3D baskı ile özel üretimler</p></div>
+    </a>
   </div>
-
-  <div class="slide" style="background-image:url('10_egitici_stem_projeleri.png')">
-    <div class="hero-copy">
-      <div class="eyebrow">AYS CONCEPT • KEŞFET VE ÖĞREN</div>
-      <h1>Eğitici Oyuncaklar<br>ve STEM</h1>
-      <p>Arduino projeleri, teknoloji ve yaratıcılığı buluşturan ürünler</p>
-      <a class="btn" href="#ozel-tasarimlar">Projeleri Keşfet <span>›</span></a>
-    </div>
-  </div>
-
-  <div class="slide" style="background-image:url('ozgun-tasarim-uretim.png')">
-    <div class="hero-copy">
-      <div class="eyebrow">AYS CONCEPT • TASARIM ATÖLYESİ</div>
-      <h1>Özgün Tasarım<br>Özenli Üretim</h1>
-      <p>Hayalinizdeki fikirleri özel tasarımlara dönüştürüyoruz</p>
-      <a class="btn" href="#hakkimizda">Bizi Tanıyın <span>›</span></a>
-    </div>
-  </div>
-
-  <button class="arrow prev" aria-label="Önceki banner" onclick="moveSlide(-1)">‹</button>
-  <button class="arrow next" aria-label="Sonraki banner" onclick="moveSlide(1)">›</button>
-
-  <div class="dots">
-    <button class="active" aria-label="1. banner" onclick="showSlide(0)"></button>
-    <button aria-label="2. banner" onclick="showSlide(1)"></button>
-    <button aria-label="3. banner" onclick="showSlide(2)"></button>
-  </div>
-
 </section>
 <section class="section featured" id="urunler"><h2 class="section-title">Öne Çıkan Ürünler</h2><div class="products"><article class="product"><img src="01_yilbasina_ozel_tasarimlar.jpg" alt="Dekoratif ev aydınlatma"><h3>Dekoratif Ev Aydınlatma</h3><a class="small-btn" href="https://www.trendyol.com/" target="_blank">Ürünü İncele ›</a></article><article class="product"><img src="02_yilbasi_susleri.jpg" alt="Yılbaşı süs seti"><h3>Yılbaşı Süs Seti</h3><a class="small-btn" href="https://www.trendyol.com/" target="_blank">Ürünü İncele ›</a></article><article class="product"><img src="04_vazo_dekor.jpg" alt="Modern dekoratif vazo"><h3>Modern Dekoratif Vazo</h3><a class="small-btn" href="https://www.trendyol.com/" target="_blank">Ürünü İncele ›</a></article><article class="product"><img src="05_hediye_fikirleri.jpg" alt="Özel tasarım hediye"><h3>Özel Tasarım Hediye</h3><a class="small-btn" href="https://www.trendyol.com/" target="_blank">Ürünü İncele ›</a></article></div></section>
 <section class="about" id="hakkimizda"><div class="about-photo" style="background-image:url('03_dekoratif_objeler.jpg')"></div><div class="about-copy"><div class="eyebrow">AYS CONCEPT</div><h2>Tasarım, Üretim ve İlham</h2><p>Modern üretim teknolojileriyle, yaşam alanlarınıza değer katan özgün ve işlevsel ürünler tasarlıyoruz. Her detayda estetik, özen ve yaratıcılığı bir araya getiriyoruz.</p><a class="btn" href="https://www.instagram.com/ays.concept_/" target="_blank">Bizi Tanıyın ›</a></div></section>
