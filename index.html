@@ -4,255 +4,262 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f8f5ef">
-<meta name="description" content="AYS CONCEPT resmi mağazası. Özgün tasarımlar, dekorasyon ve özel hediyeler.">
-<title>AYS CONCEPT | Resmi Mağaza</title>
+<meta name="description" content="AYS CONCEPT - Özgün tasarımlar, dekorasyon ürünleri ve özel hediyelikler. Mağazalarımızı keşfedin.">
+<meta name="theme-color" content="#f8f5ee">
+<title>AYS CONCEPT | Zarif Dokunuşlar</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 body{
-font-family:Arial,sans-serif;
-background:#faf8f3;
-color:#393329;
-line-height:1.7;
+  font-family:Georgia,serif;
+  background:#faf8f2;
+  color:#393329;
 }
 a{text-decoration:none;color:inherit}
 header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:15px 7%;
-background:#faf8f3;
-border-bottom:1px solid #e9e1d5;
+  text-align:center;
+  padding:18px 15px 22px;
+  border-bottom:1px solid #e7e0d2;
 }
-.logo img{width:85px;height:85px;object-fit:contain}
-nav{display:flex;gap:25px;font-size:13px}
-nav a:hover{color:#ad8d58}
+.logo{
+  width:125px;
+  height:125px;
+  object-fit:contain;
+}
+nav{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:25px;
+  margin-top:12px;
+  font-size:16px;
+}
+nav a:hover{color:#a88d56}
 .hero{
-padding:65px 8%;
-display:grid;
-grid-template-columns:1fr 1fr;
-align-items:center;
-gap:40px;
-min-height:490px;
+  padding:35px 20px 20px;
+  text-align:center;
 }
-.hero h1{
-font:normal clamp(42px,6vw,65px) Georgia,serif;
-line-height:1.2;
-margin:20px 0;
-}
-.hero h1 span{color:#ad8d58;font-style:italic}
-.hero p{color:#777064;max-width:450px}
 .eyebrow{
-color:#ad8d58;
-letter-spacing:4px;
-font-size:11px;
+  color:#a58a55;
+  letter-spacing:4px;
+  font-size:12px;
+  margin-bottom:20px;
 }
-.hero-image{
-background:#eee7dc;
-min-height:350px;
-display:flex;
-justify-content:center;
-align-items:center;
-padding:20px;
+h1{
+  font-size:clamp(36px,8vw,65px);
+  line-height:1.15;
+  font-weight:normal;
 }
-.hero-image img{
-width:100%;
-max-width:310px;
-height:310px;
-object-fit:contain;
-mix-blend-mode:multiply;
+h1 span{
+  color:#ad925c;
+  font-style:italic;
+}
+.intro{
+  max-width:600px;
+  margin:20px auto;
+  line-height:1.8;
+  color:#777064;
+  font-size:17px;
 }
 .btn{
-display:inline-block;
-background:#40382d;
-color:white;
-padding:14px 27px;
-margin-top:25px;
-font-size:12px;
-letter-spacing:1px;
-transition:.3s;
+  display:inline-block;
+  background:#40392e;
+  color:white;
+  padding:17px 28px;
+  margin:12px 0;
+  letter-spacing:1px;
+  font-size:13px;
 }
-.btn:hover{background:#ad8d58}
-.section{padding:70px 8%}
-.heading{text-align:center;margin-bottom:38px}
-.heading small{
-color:#ad8d58;
-letter-spacing:3px;
-font-size:11px;
+.btn:hover{background:#a58a55}
+.hero-banner{
+  width:100%;
+  display:block;
+  max-height:440px;
+  object-fit:cover;
+  margin-top:30px;
 }
-.heading h2{
-font:normal 36px Georgia,serif;
-margin-top:10px;
+section{
+  padding:45px 18px;
+  max-width:1100px;
+  margin:auto;
+}
+.section-title{
+  text-align:center;
+  font-size:29px;
+  font-weight:normal;
+  margin-bottom:12px;
+}
+.section-desc{
+  text-align:center;
+  color:#888071;
+  margin-bottom:28px;
+  line-height:1.6;
 }
 .categories{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:20px;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
 }
 .category{
-height:220px;
-display:flex;
-align-items:end;
-padding:25px;
-background:linear-gradient(145deg,#e8ddcd,#bba98d);
+  text-align:center;
+  background:#f0ebdf;
+  padding-bottom:15px;
 }
-.category:nth-child(2){
-background:linear-gradient(145deg,#e9e2d8,#c8b9a4);
-}
-.category:nth-child(3){
-background:linear-gradient(145deg,#e5d8c6,#b8a58a);
+.category img{
+  width:100%;
+  aspect-ratio:1/1;
+  object-fit:cover;
+  display:block;
 }
 .category h3{
-color:white;
-font:normal 25px Georgia,serif;
+  font-size:16px;
+  font-weight:normal;
+  padding:13px 5px 0;
 }
-.about{
-background:#eee8dd;
-text-align:center;
+.promo{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
 }
-.about p{
-max-width:650px;
-margin:20px auto;
-color:#746d62;
+.promo img{
+  width:100%;
+  display:block;
+}
+.info{
+  background:#eee9dc;
+  text-align:center;
+  padding:30px 15px;
+  line-height:1.9;
+  color:#665c4b;
 }
 .marketplaces{
-display:flex;
-justify-content:center;
-flex-wrap:wrap;
-gap:15px;
-margin-top:25px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
 }
 .marketplaces a{
-border:1px solid #b49a70;
-padding:12px 25px;
-font-size:13px;
+  background:#fff;
+  border:1px solid #e4ddcf;
+  padding:18px 8px;
+  text-align:center;
+  font-size:15px;
 }
-.social{text-align:center;padding:80px 20px}
-.social h2{
-font:normal 38px Georgia,serif;
-margin-bottom:12px;
+.marketplaces a:hover{
+  background:#eee8db;
 }
-.social p{color:#777064}
-.social .btn{background:#ad8d58}
 footer{
-background:#393329;
-color:#eee8dc;
-text-align:center;
-padding:30px 15px;
-font-size:12px;
+  background:#40392e;
+  color:#f8f4eb;
+  text-align:center;
+  padding:35px 15px;
+  line-height:2;
 }
-footer img{
-width:75px;height:75px;
-object-fit:contain;
-border-radius:50%;
-margin-bottom:10px;
-}
-@media(max-width:700px){
-header{flex-direction:column;gap:10px}
-.logo img{width:75px;height:75px}
-nav{gap:15px;font-size:11px}
-.hero{
-grid-template-columns:1fr;
-padding:45px 7%;
-}
-.hero-image{min-height:280px}
-.hero-image img{height:250px}
-.section{padding:55px 6%}
-.categories{grid-template-columns:1fr}
-.category{height:170px}
-.heading h2{font-size:30px}
+footer a{color:#e3c995}
+@media(min-width:700px){
+  .categories{grid-template-columns:repeat(4,1fr)}
+  .hero{padding-top:55px}
+  .marketplaces{grid-template-columns:repeat(4,1fr)}
+  .promo{gap:25px}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-<a class="logo" href="#">
-<img src="ays-concept-logo.png" alt="AYS CONCEPT Logo">
-</a>
-<nav>
-<a href="#anasayfa">Ana Sayfa</a>
-<a href="#koleksiyon">Koleksiyon</a>
-<a href="#hakkimizda">Hakkımızda</a>
-<a href="#iletisim">İletişim</a>
-</nav>
+<header id="anasayfa">
+  <img class="logo" src="ays-concept-logo.png" alt="AYS CONCEPT Logo">
+  <nav>
+    <a href="#anasayfa">Ana Sayfa</a>
+    <a href="#koleksiyon">Koleksiyon</a>
+    <a href="#hakkimizda">Hakkımızda</a>
+    <a href="#magazalar">Mağazalarımız</a>
+    <a href="#iletisim">İletişim</a>
+  </nav>
 </header>
 
-<main>
-
-<section class="hero" id="anasayfa">
-<div>
-<div class="eyebrow">AYS CONCEPT DÜNYASINA HOŞ GELDİNİZ</div>
-<h1>Yaşamınıza<br><span>Zarif Dokunuşlar</span></h1>
-<p>
-Özgün tasarımlar, özel dekorasyon ürünleri
-ve yaşam alanlarınıza değer katan küçük
-detaylar... AYS CONCEPT ile tanışın.
-</p>
-<a class="btn" href="https://www.instagram.com/ays.concept_/" target="_blank">
-KOLEKSİYONUMUZU KEŞFEDİN →
-</a>
+<div class="hero">
+  <p class="eyebrow">AYS CONCEPT DÜNYASINA HOŞ GELDİNİZ</p>
+  <h1>Yaşamınıza<br><span>Zarif Dokunuşlar</span></h1>
+  <p class="intro">
+    Özgün tasarımlar, özel dekorasyon ürünleri ve
+    yaşam alanlarınıza değer katan küçük detaylar...
+    AYS CONCEPT ile tanışın.
+  </p>
+  <a class="btn" href="#koleksiyon">KOLEKSİYONUMUZU KEŞFEDİN →</a>
+  <img class="hero-banner"
+       src="01_yilbasina_ozel_tasarimlar.jpg"
+       alt="AYS CONCEPT Yılbaşı Koleksiyonu">
 </div>
 
-<div class="hero-image">
-<img src="ays-concept-logo.png" alt="AYS CONCEPT">
-</div>
+<section id="koleksiyon">
+  <h2 class="section-title">Koleksiyonlarımız</h2>
+  <p class="section-desc">Her detayda zarafet, her tasarımda özgünlük.</p>
+
+  <div class="categories">
+    <a class="category" href="#magazalar">
+      <img src="02_yilbasi_susleri.jpg" alt="Yılbaşı Süsleri">
+      <h3>Yılbaşı Süsleri</h3>
+    </a>
+    <a class="category" href="#magazalar">
+      <img src="03_dekoratif_objeler.jpg" alt="Dekoratif Objeler">
+      <h3>Dekoratif Objeler</h3>
+    </a>
+    <a class="category" href="#magazalar">
+      <img src="04_vazo_dekor.jpg" alt="Vazo ve Dekor">
+      <h3>Vazo ve Dekor</h3>
+    </a>
+    <a class="category" href="#magazalar">
+      <img src="05_hediye_fikirleri.jpg" alt="Hediye Fikirleri">
+      <h3>Hediye Fikirleri</h3>
+    </a>
+  </div>
 </section>
 
-<section class="section" id="koleksiyon">
-<div class="heading">
-<small>AYS CONCEPT KOLEKSİYONU</small>
-<h2>Tarzınızı Yansıtan Detaylar</h2>
-</div>
-
-<div class="categories">
-<div class="category"><h3>Ev & Yaşam</h3></div>
-<div class="category"><h3>Özel Tasarımlar</h3></div>
-<div class="category"><h3>Hediye & Dekorasyon</h3></div>
-</div>
+<section class="info" id="hakkimizda">
+  <h2 class="section-title">AYS CONCEPT</h2>
+  <p>
+    Evinize güzellik, sevdiklerinize mutluluk katacak
+    özel tasarımları bir araya getiriyoruz.
+    <br>
+    Küçük detaylarda büyük mutluluklar...
+  </p>
 </section>
 
-<section class="section about" id="hakkimizda">
-<div class="heading">
-<small>BİZ KİMİZ?</small>
-<h2>AYS CONCEPT</h2>
-</div>
-<p>
-Estetik, yaratıcılık ve özgün tasarımı bir araya getiriyoruz.
-Her ürünümüzde yaşamınıza özel bir dokunuş katmayı
-hedefliyoruz. Bizi tercih ettiğiniz için teşekkür ederiz.
-</p>
+<section>
+  <h2 class="section-title">Size Özel Seçimler</h2>
+  <p class="section-desc">Yaşam alanlarınız için zarif fikirler.</p>
+  <div class="promo">
+    <a href="#magazalar">
+      <img src="07_ev_dekorasyonu_banner.jpg" alt="Ev Dekorasyonu">
+    </a>
+    <a href="#magazalar">
+      <img src="08_hediye_banner.jpg" alt="Özel Hediyeler">
+    </a>
+  </div>
 </section>
 
-<section class="section" style="text-align:center">
-<div class="heading">
-<small>ALIŞVERİŞ NOKTALARIMIZ</small>
-<h2>Mağazalarımız</h2>
-</div>
-<div class="marketplaces">
-<a href="GERCEK_TRENDYOL_MAGAZA_LINKI" target="_blank">Trendyol</a>
-<a href="GERCEK_N11_MAGAZA_LINKI" target="_blank">N11</a>
-<a href="GERCEK_HEPSIBURADA_MAGAZA_LINKI" target="_blank">Hepsiburada</a>
-<a href="GERCEK_IDEFIX_MAGAZA_LINKI" target="_blank">idefix</a>
-</div>
+<section id="magazalar">
+  <h2 class="section-title">Mağazalarımız</h2>
+  <p class="section-desc">
+    AYS CONCEPT ürünlerine alışveriş platformlarından ulaşabilirsiniz.
+  </p>
+  <div class="marketplaces">
+    <a href="https://www.trendyol.com/" target="_blank" rel="noopener">Trendyol ↗</a>
+    <a href="https://www.n11.com/" target="_blank" rel="noopener">N11 ↗</a>
+    <a href="https://www.hepsiburada.com/" target="_blank" rel="noopener">Hepsiburada ↗</a>
+    <a href="https://www.idefix.com/" target="_blank" rel="noopener">idefix ↗</a>
+  </div>
 </section>
 
-<section class="social" id="iletisim">
-<h2>Bizimle Tanışın</h2>
-<p>Yeni ürünlerimizi ve koleksiyonlarımızı Instagram'da keşfedin.</p>
-<a class="btn" href="https://www.instagram.com/ays.concept_/" target="_blank">
-INSTAGRAM'DA BİZİ TAKİP EDİN
-</a>
-</section>
-
-</main>
-
-<footer>
-<img src="ays-concept-logo.png" alt="AYS CONCEPT">
-<p>Özgün Tasarımlar, Zarif Dokunuşlar.</p>
-<p style="margin-top:15px">© 2026 AYS CONCEPT. Tüm hakları saklıdır.</p>
+<footer id="iletisim">
+  <h2>AYS CONCEPT</h2>
+  <p>Yaşamınıza Zarif Dokunuşlar</p>
+  <p>
+    Instagram:
+    <a href="https://www.instagram.com/ays.concept_/"
+       target="_blank" rel="noopener">@ays.concept_</a>
+  </p>
+  <p>© 2026 AYS CONCEPT - Tüm Hakları Saklıdır.</p>
 </footer>
 
 </body>
