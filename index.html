@@ -27,6 +27,15 @@
 .category img{width:100%;height:auto!important;max-height:260px;aspect-ratio:1/1.08;object-fit:contain;object-position:center;background:#fffaf4;border-radius:14px}
 @media(max-width:800px){.category img{height:auto!important;max-height:210px;aspect-ratio:1/1.08}}
 @media(max-width:430px){.category img{height:auto!important;max-height:175px;aspect-ratio:1/1.08}.categories{gap:14px}.category-name{padding:9px 2px}}
+
+/* Kategori vitrini: mobilde daha kompakt, masaüstünde dört sütun */
+.categories{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px}
+.category{width:100%;max-width:250px;margin:0 auto}
+.category img{width:100%;height:auto!important;max-height:190px;aspect-ratio:1/1.08;object-fit:contain;object-position:center}
+.category-name{font-size:13px;gap:7px;padding:10px 2px}
+@media(max-width:800px){.categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}.category{max-width:220px}.category img{max-height:155px}.category-name{font-size:12px;padding:8px 2px}}
+@media(max-width:430px){.category{max-width:175px}.category img{max-height:140px}.categories{gap:16px 10px}.category-name b{font-size:18px}}
+
 </style></head><body>
 <div class="announcement"><div class="ticker"><span>Türkiye'nin Her Yerine Hızlı Kargo</span><span>Özgün Tasarımlar</span><span>Özenli Üretim</span><span>AYS CONCEPT</span><span>Yaşam Alanlarınıza Şık Dokunuşlar</span></div></div>
 <header><a class="brand" href="#anasayfa"><img src="ays-concept-logo.png" alt="AYS CONCEPT"></a><button class="menu-toggle" aria-label="Menüyü aç" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button><nav class="nav"><a href="#anasayfa">⌂ &nbsp;Ana Sayfa</a><a href="#kategoriler">▦ &nbsp;Ürünler⌄</a><a href="#ozel-tasarimlar">✧ &nbsp;Özel Tasarımlar</a><a href="#hakkimizda">♧ &nbsp;Hakkımızda</a><a href="#iletisim">✉ &nbsp;İletişim</a></nav><div class="head-actions"><a href="https://www.instagram.com/ays.concept_/" target="_blank" aria-label="Instagram">◎</a><a href="#kategoriler" aria-label="Ara">⌕</a></div></header>
