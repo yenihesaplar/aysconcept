@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aysconcept.com.tr/sitemap.xml
