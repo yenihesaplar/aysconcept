@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AYS CONCEPT | Yönetim Paneli</title>
+  <style>
+    :root{--ink:#25221e;--muted:#77716a;--gold:#b18a45;--line:#e9e3d9;--bg:#f7f5f1;--white:#fff;--red:#a33b32;--green:#347653}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}
+    header{background:#24211d;color:#fff;padding:22px max(20px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{font-size:21px;font-weight:800;letter-spacing:2px}.brand span{display:block;color:#d2b477;font-size:11px;letter-spacing:3px;font-weight:500;margin-top:3px}
+    .tag{font-size:12px;color:#e8d8b8;border:1px solid #66563b;border-radius:30px;padding:6px 11px}
+    main{max-width:1120px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}.intro h1{font-size:27px;margin:0 0 5px}.intro p{margin:0;color:var(--muted)}
+    .notice{background:#fff8e9;border:1px solid #ead8b4;border-radius:10px;padding:14px 16px;margin:18px 0 22px;color:#604b27;font-size:14px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.panel{background:var(--white);border:1px solid var(--line);border-radius:13px;padding:22px;box-shadow:0 4px 16px #30271908}
+    h2{font-size:18px;margin:0 0 17px}.field{margin-bottom:13px}label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}input,textarea{width:100%;border:1px solid #dcd5ca;border-radius:8px;padding:11px 12px;font:inherit;background:#fff;color:var(--ink)}input:focus,textarea:focus{outline:2px solid #d8c39b;border-color:var(--gold)}textarea{min-height:86px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    button{border:0;border-radius:8px;padding:11px 16px;font-weight:700;cursor:pointer}.primary{background:var(--gold);color:#fff}.secondary{background:#eee9e0;color:#403a32}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.status{font-size:13px;color:var(--muted);margin-top:12px;min-height:20px}.status.error{color:var(--red)}.status.ok{color:var(--green)}
+    .empty{padding:26px 12px;text-align:center;color:var(--muted);background:#faf9f7;border:1px dashed #d9d1c5;border-radius:9px}.small{font-size:12px;color:var(--muted);margin-top:14px}.product{border:1px solid var(--line);border-radius:9px;padding:12px;margin:10px 0}.product strong{display:block}.product span{font-size:13px;color:var(--muted)}
+    @media(max-width:760px){header{padding:18px}.grid{grid-template-columns:1fr}main{margin:22px auto}.intro h1{font-size:23px}}
+  </style>
+</head>
+<body>
+  <header><div class="brand">AYS CONCEPT<span>YÖNETİM PANELİ</span></div><div class="tag">Yönetici alanı</div></header>
+  <main>
+    <section class="intro"><h1>Ürün Yönetimi</h1><p>Ürün bilgilerini tek merkezden yönetmek için başlangıç ekranı.</p></section>
+    <div class="notice"><strong>Kurulum notu:</strong> Bu dosya yönetim ekranının taslak sürümüdür. Cloudflare API bağlantısı henüz güvenli yönetici oturumu ile tamamlanmadı. Güvenlik anahtarı bu HTML dosyasına eklenmeyecek. Bağlantı tamamlanmadan ürün kaydetme işlemi etkin değildir.</div>
+    <div class="grid">
+      <section class="panel">
+        <h2>Yeni ürün bilgileri</h2>
+        <form id="productForm">
+          <div class="field"><label for="sku">Stok kodu (SKU) *</label><input id="sku" name="sku" placeholder="Örn. AYS-001" required></div>
+          <div class="field"><label for="name">Ürün adı *</label><input id="name" name="name" placeholder="Ürün adını yazın" required></div>
+          <div class="field"><label for="description">Ürün açıklaması</label><textarea id="description" name="description" placeholder="Ürün açıklaması"></textarea></div>
+          <div class="two">
+            <div class="field"><label for="purchase">Alış fiyatı (TL)</label><input id="purchase" name="purchase_price" type="number" min="0" step="0.01" value="0"></div>
+            <div class="field"><label for="sale">Satış fiyatı (TL)</label><input id="sale" name="sale_price" type="number" min="0" step="0.01" value="0"></div>
+          </div>
+          <div class="field"><label for="stock">Stok adedi</label><input id="stock" name="stock_quantity" type="number" min="0" step="1" value="0"></div>
+          <div class="actions"><button class="primary" type="submit" disabled title="Güvenli API oturumu tamamlandığında etkinleşecek">Ürünü kaydet</button><button class="secondary" type="reset">Temizle</button></div>
+          <div id="formStatus" class="status" role="status">Ürün kaydı, güvenli bağlantı kurulana kadar kapalıdır.</div>
+        </form>
+      </section>
+      <section class="panel">
+        <h2>Kayıtlı ürünler</h2>
+        <div class="empty">Ürün listesi, güvenli API bağlantısı tamamlandığında burada görüntülenecek.</div>
+        <p class="small">Sonraki aşamada ürün listeleme, düzenleme ve silme işlemleri bu alana bağlanacak.</p>
+      </section>
+    </div>
+  </main>
+  <script>
+    // Güvenlik: API gizli anahtarı bu dosyaya kesinlikle eklenmemelidir.
+    // Ürün işlemleri, yönetici oturumu doğrulaması sunucu tarafında tamamlandıktan sonra bağlanacaktır.
+    document.getElementById('productForm').addEventListener('submit', function(event){
+      event.preventDefault();
+      const status = document.getElementById('formStatus');
+      status.textContent = 'Güvenli API bağlantısı henüz kurulmadı. Bu nedenle ürün kaydedilmedi.';
+      status.className = 'status error';
+    });
+  </script>
+</body>
+</html>
