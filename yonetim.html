@@ -28,7 +28,7 @@
   <div class="status" id="authStatus" role="status">Giriş yapılmadı.</div>
 </section>
 
-<div class="notice"><strong>Bilgi:</strong> Yönetici girişi Supabase ile, ürün kayıtları Cloudflare API ve D1 veritabanı ile çalışır. Görseller ve ek ürün alanlarının kalıcı kaydı henüz bu sürüme dahil değildir.</div>
+<div class="notice"><strong>Bilgi:</strong> Yönetici girişi Supabase ile, ürün kayıtları Cloudflare API ve D1 veritabanı ile çalışır. Ek ürün alanları veritabanına kaydedilir. Görsellerin kalıcı depolanması ve gerçek pazaryeri aktarımı sonraki aşamadadır.</div>
 <div class="layout">
 <div>
 <form id="productForm">
@@ -58,7 +58,7 @@
 </form>
 </div>
 <aside>
-<section class="panel"><h2>Kayıtlı ürünler</h2><div class="actions"><button class="secondary" type="button" id="refreshProductsBtn" disabled>Listeyi yenile</button></div><div id="productList" class="empty">Ürünleri görmek için giriş yapın.</div><p class="small">Bu sürüm temel ürün bilgilerini kaydeder, listeler ve silebilir.</p></section>
+<section class="panel"><h2>Kayıtlı ürünler</h2><div class="actions"><button class="secondary" type="button" id="refreshProductsBtn" disabled>Listeyi yenile</button></div><div id="productList" class="empty">Ürünleri görmek için giriş yapın.</div><p class="small">Ürün bilgilerini kaydeder, listeler ve silebilir. Görsellerin kalıcı depolanması ve gerçek pazaryeri bağlantıları sonraki aşamadadır.</p></section>
 <section class="panel"><h2>Sonraki entegrasyonlar</h2><p class="side-note">Merkezi stok ve sipariş senkronizasyonu için sırayla:</p><ul class="small"><li>Ürün görselleri için güvenli dosya depolama</li><li>Trendyol, Hepsiburada, N11 ve idefix ürün aktarımı</li><li>AYS CONCEPT web sitesi ürün yayını</li><li>Ortak stok ve sipariş senkronizasyonu</li></ul></section>
 </aside>
 </div>
@@ -143,8 +143,25 @@
         title.textContent = p.name || 'İsimsiz ürün';
         const details = document.createElement('div');
         details.className = 'small';
-        details.textContent = 'SKU: ' + (p.sku || '-') + ' · Stok: ' + (p.stock_quantity ?? 0) +
-          ' · Satış: ' + Number(p.sale_price || 0).toLocaleString('tr-TR') + ' TL';
+        const channels = Array.isArray(p.marketplace_channels) ? p.marketplace_channels.join(', ') : '';
+        const dimensions = [p.width_cm, p.height_cm, p.depth_cm].some(v => Number(v) > 0)
+          ? ` · Ölçü: ${p.width_cm || 0} × ${p.height_cm || 0} × ${p.depth_cm || 0} cm` : '';
+        details.textContent =
+          'SKU: ' + (p.sku || '-') +
+          ' · Barkod: ' + (p.barcode || '-') +
+          ' · Marka: ' + (p.brand || '-') +
+          ' · Kategori: ' + (p.category || '-') +
+          ' · Renk: ' + (p.color || '-') +
+          ' · Beden/Ölçü: ' + (p.size_option || '-') +
+          dimensions +
+          ' · Ağırlık: ' + (p.weight_g ?? 0) + ' g' +
+          ' · Desi: ' + (p.desi ?? 0) +
+          ' · KDV: %' + (p.vat_rate ?? 20) +
+          ' · Stok: ' + (p.stock_quantity ?? 0) +
+          ' · Kritik stok: ' + (p.critical_stock ?? 2) +
+          ' · Alış: ' + Number(p.purchase_price || 0).toLocaleString('tr-TR') + ' TL' +
+          ' · Satış: ' + Number(p.sale_price || 0).toLocaleString('tr-TR') + ' TL' +
+          (channels ? ' · Kanallar: ' + channels : '');
         const del = document.createElement('button');
         del.type = 'button';
         del.className = 'secondary';
@@ -213,10 +230,25 @@
     const payload = {
       sku,
       name,
+      barcode: $('barcode').value.trim(),
+      brand: $('brand').value.trim(),
+      category: $('category').value,
       description: $('description').value.trim(),
+      color: $('color').value.trim(),
+      size_option: $('size').value.trim(),
+      width_cm: Number($('width').value || 0),
+      height_cm: Number($('height').value || 0),
+      depth_cm: Number($('depth').value || 0),
+      weight_g: Number($('weight').value || 0),
+      desi: Number($('desi').value || 0),
+      vat_rate: Number($('vat').value || 20),
       purchase_price: Number($('purchase').value || 0),
       sale_price: Number($('sale').value || 0),
-      stock_quantity: Number($('stock').value || 0)
+      stock_quantity: Number($('stock').value || 0),
+      critical_stock: Number($('critical').value || 2),
+      marketplace_channels: Array.from(document.querySelectorAll('input[name="channels"]:checked')).map((el) => el.value),
+      marketplace_title: $('marketTitle').value.trim(),
+      marketplace_description: $('marketDescription').value.trim()
     };
     saveBtn.disabled = true;
     setStatus(formStatus, 'Ürün kaydediliyor...');
