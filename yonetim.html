@@ -28,7 +28,7 @@
   <div class="status" id="authStatus" role="status">Giriş yapılmadı.</div>
 </section>
 
-<div class="notice"><strong>Bilgi:</strong> Yönetici girişi Supabase ile, ürün kayıtları Cloudflare API ve D1 veritabanı ile çalışır. Ek ürün alanları veritabanına kaydedilir. Görsellerin kalıcı depolanması ve gerçek pazaryeri aktarımı sonraki aşamadadır.</div>
+<div class="notice"><strong>Bilgi:</strong> Yönetici girişi Supabase ile, ürün kayıtları Cloudflare API ve D1 veritabanı ile çalışır. Ek ürün alanları veritabanına kaydedilir. Fotoğrafların kalıcı depolanması, ürün düzenleme ve Excel ile toplu aktarım sonraki aşamadadır.</div>
 <div class="layout">
 <div>
 <form id="productForm">
@@ -48,6 +48,7 @@
 <section class="panel"><h2>3. Stok ve fiyat bilgileri</h2>
 <div class="two"><div class="field"><label for="purchase">Alış fiyatı (TL)</label><input id="purchase" name="purchase_price" type="number" min="0" step="0.01" value="0"></div><div class="field"><label for="sale">Genel satış fiyatı (TL)</label><input id="sale" name="sale_price" type="number" min="0" step="0.01" value="0"></div></div>
 <div class="two"><div class="field"><label for="stock">Mevcut stok adedi</label><input id="stock" name="stock_quantity" type="number" min="0" step="1" value="0"></div><div class="field"><label for="critical">Kritik stok seviyesi</label><input id="critical" name="critical_stock" type="number" min="0" step="1" value="2"></div></div>
+<div class="section"><h3>İnternet mağazası yayını</h3><label class="check"><input type="checkbox" id="isPublished" name="is_published"> AYS CONCEPT internet sitesinde yayınla</label><div class="hint">İşaretlenirse ürün mağazanın herkese açık ürün listesinde görünür. İşaretlenmezse taslak olarak kalır.</div></div>
 </section>
 <section class="panel"><h2>4. Satış kanalı seçimi</h2><p class="side-note">Ürünün yayınlanmasını istediğiniz mağazaları işaretleyin. Birden fazla kanal seçebilirsiniz. Entegrasyonlar tamamlandığında ürün yalnızca seçtiğiniz kanallara aktarılacak.</p>
 <div class="checks"><label class="check"><input type="checkbox" name="channels" value="trendyol"> Trendyol</label><label class="check"><input type="checkbox" name="channels" value="hepsiburada"> Hepsiburada</label><label class="check"><input type="checkbox" name="channels" value="n11"> N11</label><label class="check"><input type="checkbox" name="channels" value="idefix"> idefix</label><label class="check"><input type="checkbox" name="channels" value="website"> AYS CONCEPT web sitesi</label></div>
@@ -58,8 +59,8 @@
 </form>
 </div>
 <aside>
-<section class="panel"><h2>Kayıtlı ürünler</h2><div class="actions"><button class="secondary" type="button" id="refreshProductsBtn" disabled>Listeyi yenile</button></div><div id="productList" class="empty">Ürünleri görmek için giriş yapın.</div><p class="small">Ürün bilgilerini kaydeder, listeler ve silebilir. Görsellerin kalıcı depolanması ve gerçek pazaryeri bağlantıları sonraki aşamadadır.</p></section>
-<section class="panel"><h2>Sonraki entegrasyonlar</h2><p class="side-note">Merkezi stok ve sipariş senkronizasyonu için sırayla:</p><ul class="small"><li>Ürün görselleri için güvenli dosya depolama</li><li>Trendyol, Hepsiburada, N11 ve idefix ürün aktarımı</li><li>AYS CONCEPT web sitesi ürün yayını</li><li>Ortak stok ve sipariş senkronizasyonu</li></ul></section>
+<section class="panel"><h2>Kayıtlı ürünler</h2><div class="actions"><button class="secondary" type="button" id="refreshProductsBtn" disabled>Listeyi yenile</button></div><div id="productList" class="empty">Ürünleri görmek için giriş yapın.</div><p class="small">Ürünleri kaydedebilir, yayın durumlarını görebilir ve silebilirsiniz. Fotoğraflar şu an yalnızca önizlenir; kalıcı görsel yükleme ve Excel ile toplu aktarım sonraki aşamadadır.</p></section>
+<section class="panel"><h2>Sonraki entegrasyonlar</h2><p class="side-note">Merkezi stok ve sipariş senkronizasyonu için sırayla:</p><ul class="small"><li>Ürün görselleri için güvenli dosya depolama</li><li>Trendyol, Hepsiburada, N11 ve idefix ürün aktarımı</li><li>Excel ile toplu ürün aktarımı</li><li>Ürün fotoğraflarını kalıcı depolama</li><li>Ürün düzenleme ve toplu güncelleme</li><li>AYS CONCEPT web sitesi ürün yayını</li><li>Ortak stok ve sipariş senkronizasyonu</li></ul></section>
 </aside>
 </div>
 </main>
@@ -146,6 +147,11 @@
         const channels = Array.isArray(p.marketplace_channels) ? p.marketplace_channels.join(', ') : '';
         const dimensions = [p.width_cm, p.height_cm, p.depth_cm].some(v => Number(v) > 0)
           ? ` · Ölçü: ${p.width_cm || 0} × ${p.height_cm || 0} × ${p.depth_cm || 0} cm` : '';
+        const publication = document.createElement('div');
+        publication.className = 'small';
+        publication.style.fontWeight = '700';
+        publication.style.color = p.is_published ? 'var(--green)' : 'var(--muted)';
+        publication.textContent = p.is_published ? '● Web sitesinde yayında' : '● Taslak – web sitesinde görünmüyor';
         details.textContent =
           'SKU: ' + (p.sku || '-') +
           ' · Barkod: ' + (p.barcode || '-') +
@@ -175,7 +181,7 @@
             setStatus(formStatus, 'Ürün silindi.');
           } catch (err) { setStatus(formStatus, err.message, true); }
         });
-        card.append(title, details, del);
+        card.append(title, publication, details, del);
         productList.appendChild(card);
       });
     } catch (err) {
@@ -248,13 +254,15 @@
       critical_stock: Number($('critical').value || 2),
       marketplace_channels: Array.from(document.querySelectorAll('input[name="channels"]:checked')).map((el) => el.value),
       marketplace_title: $('marketTitle').value.trim(),
-      marketplace_description: $('marketDescription').value.trim()
+      marketplace_description: $('marketDescription').value.trim(),
+      is_published: $('isPublished').checked,
+      image_urls: []
     };
     saveBtn.disabled = true;
     setStatus(formStatus, 'Ürün kaydediliyor...');
     try {
       await api('/products', { method: 'POST', body: JSON.stringify(payload) });
-      setStatus(formStatus, 'Ürün başarıyla kaydedildi.');
+      setStatus(formStatus, payload.is_published ? 'Ürün kaydedildi. Web sitesinde yayınlandı.' : 'Ürün kaydedildi. Taslak olarak saklandı.');
       form.reset();
       $('imagePreview').innerHTML = '';
       await loadProducts();
