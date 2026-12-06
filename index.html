@@ -36,6 +36,15 @@
 @media(max-width:800px){.categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}.category{max-width:220px}.category img{max-height:155px}.category-name{font-size:12px;padding:8px 2px}}
 @media(max-width:430px){.category{max-width:175px}.category img{max-height:140px}.categories{gap:16px 10px}.category-name b{font-size:18px}}
 
+
+/* Yönetim panelinden yayınlanan ürünler */
+.products-status{grid-column:1/-1;text-align:center;color:#806b59;padding:24px}
+.product .product-placeholder{height:190px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f5eadc,#fffaf4);color:#98744d;font:600 14px Georgia,serif}
+.product .product-category{font-size:11px;color:#8a715a;margin:0 8px 7px}
+.product .product-price{font-weight:800;color:var(--brown);font-size:15px;margin:0 8px 8px}
+@media(max-width:800px){.product .product-placeholder{height:180px}}
+@media(max-width:430px){.product .product-placeholder{height:145px}}
+
 </style></head><body>
 <div class="announcement"><div class="ticker"><span>Türkiye'nin Her Yerine Hızlı Kargo</span><span>Özgün Tasarımlar</span><span>Özenli Üretim</span><span>AYS CONCEPT</span><span>Yaşam Alanlarınıza Şık Dokunuşlar</span></div></div>
 <header><a class="brand" href="#anasayfa"><img src="ays-concept-logo.png" alt="AYS CONCEPT"></a><button class="menu-toggle" aria-label="Menüyü aç" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button><nav class="nav"><a href="#anasayfa">⌂ &nbsp;Ana Sayfa</a><a href="#kategoriler">▦ &nbsp;Ürünler⌄</a><a href="#ozel-tasarimlar">✧ &nbsp;Özel Tasarımlar</a><a href="#hakkimizda">♧ &nbsp;Hakkımızda</a><a href="#iletisim">✉ &nbsp;İletişim</a></nav><div class="head-actions"><a href="https://www.instagram.com/ays.concept_/" target="_blank" aria-label="Instagram">◎</a><a href="#kategoriler" aria-label="Ara">⌕</a></div></header>
@@ -59,8 +68,77 @@
     </a>
   </div>
 </section>
-<section class="section featured" id="urunler"><h2 class="section-title">Öne Çıkan Ürünler</h2><div class="products"><article class="product"><img src="01_yilbasina_ozel_tasarimlar.jpg" alt="Dekoratif ev aydınlatma"><h3>Dekoratif Ev Aydınlatma</h3><a class="small-btn" href="urun.html">Ürünü İncele ›</a></article><article class="product"><img src="02_yilbasi_susleri.jpg" alt="Yılbaşı süs seti"><h3>Yılbaşı Süs Seti</h3><a class="small-btn" href="urun.html">Ürünü İncele ›</a></article><article class="product"><img src="04_vazo_dekor.jpg" alt="Modern dekoratif vazo"><h3>Modern Dekoratif Vazo</h3><a class="small-btn" href="urun.html">Ürünü İncele ›</a></article><article class="product"><img src="05_hediye_fikirleri.jpg" alt="Özel tasarım hediye"><h3>Özel Tasarım Hediye</h3><a class="small-btn" href="urun.html">Ürünü İncele ›</a></article></div></section>
+<section class="section featured" id="urunler"><h2 class="section-title">Öne Çıkan Ürünler</h2><div class="products" id="dynamicProducts"><p class="products-status">Ürünler yükleniyor…</p></div></section>
 <section class="about" id="hakkimizda"><div class="about-photo"><img src="03_dekoratif_objeler.jpg" alt="AYS CONCEPT dekoratif tasarım ve aydınlatma ürünü"></div><div class="about-copy"><div class="eyebrow">AYS CONCEPT • HAYALDEN ÜRÜNE</div><h2>Her Tasarımda Biraz Hayal, Her Detayda Emek Var</h2><p>Yaşam alanlarına sıcaklık katan dekoratif ürünleri, özel tasarımları ve kişiye özel hediye fikirlerini özenle tasarlıyoruz. 3D baskı teknolojisini yaratıcılıkla buluşturuyor; fikirlerinizi günlük hayatınıza dokunan özgün parçalara dönüştürüyoruz. Çünkü bizim için her güzel ürün, küçük bir hayalle başlar.</p><a class="btn" href="https://www.instagram.com/ays.concept_/" target="_blank">Tasarımlarımızı Keşfedin ›</a></div></section>
 <section class="section" id="magazalar"><h2 class="section-title">Mağazalarımız</h2><div class="marketplaces"><a class="market trendyol" href="https://www.trendyol.com/" target="_blank">trendyol ↗</a><a class="market n11" href="https://www.n11.com/" target="_blank">n11 ↗</a><a class="market hepsi" href="https://www.hepsiburada.com/" target="_blank">hepsiburada ↗</a><a class="market idefix" href="https://www.idefix.com/" target="_blank">idefix ↗</a></div></section></main>
 <footer id="iletisim"><div class="footer-grid"><div><img class="footer-logo" src="ays-concept-logo.png" alt="AYS CONCEPT"></div><div class="footer-col"><h3>Hızlı Erişim</h3><a href="#anasayfa">Ana Sayfa</a><a href="#kategoriler">Ürünler</a><a href="#hakkimizda">Hakkımızda</a><a href="#iletisim">İletişim</a></div><div class="footer-col"><h3>Bizi Takip Edin</h3><a href="https://www.instagram.com/ays.concept_/" target="_blank">◎ &nbsp;ays.concept_</a></div><div class="footer-col"><h3>AYS CONCEPT</h3><p>Özgün tasarımlar, özenli üretim ve yaşam alanlarınıza özel dokunuşlar.</p><a href="https://www.instagram.com/ays.concept_/" target="_blank">Instagram'da bize ulaşın ↗</a></div></div><div class="copyright">© 2026 AYS CONCEPT. Tüm hakları saklıdır.</div></footer>
-<script>const slides=[...document.querySelectorAll('.slide')],dots=[...document.querySelectorAll('.dots button')];let current=0,timer;function showSlide(n){current=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('active',i===current));dots.forEach((d,i)=>d.classList.toggle('active',i===current));restart()}function moveSlide(n){showSlide(current+n)}function restart(){clearInterval(timer);timer=setInterval(()=>showSlide(current+1),6500)}restart();</script></body></html>
+<script>const slides=[...document.querySelectorAll('.slide')],dots=[...document.querySelectorAll('.dots button')];let current=0,timer;function showSlide(n){current=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('active',i===current));dots.forEach((d,i)=>d.classList.toggle('active',i===current));restart()}function moveSlide(n){showSlide(current+n)}function restart(){clearInterval(timer);timer=setInterval(()=>showSlide(current+1),6500)}restart();</script>
+<script>
+(async function loadPublishedProducts(){
+  const container = document.getElementById('dynamicProducts');
+  if (!container) return;
+
+  const apiUrl = 'https://api.aysconcept.com.tr/store/products';
+
+  function firstValue(obj, keys) {
+    for (const key of keys) {
+      const value = obj?.[key];
+      if (value !== undefined && value !== null && String(value).trim() !== '') return value;
+    }
+    return '';
+  }
+
+  function safeText(value) {
+    return String(value ?? '').replace(/[&<>"']/g, ch => ({
+      '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+    }[ch]));
+  }
+
+  function formatPrice(value) {
+    const n = Number(value);
+    return Number.isFinite(n) && n > 0
+      ? n.toLocaleString('tr-TR', {style:'currency', currency:'TRY'})
+      : '';
+  }
+
+  try {
+    const response = await fetch(apiUrl, {headers:{'Accept':'application/json'}});
+    if (!response.ok) throw new Error('Ürün servisine ulaşılamadı.');
+    const data = await response.json();
+    const products = Array.isArray(data) ? data : (data.products || data.ürünler || []);
+
+    if (!products.length) {
+      container.innerHTML = '<p class="products-status">Henüz yayınlanmış ürün bulunmuyor.</p>';
+      return;
+    }
+
+    container.innerHTML = products.map(product => {
+      const name = firstValue(product, ['name','isim','product_name','ürün_adı']) || 'İsimsiz ürün';
+      const category = firstValue(product, ['category','kategori']);
+      const price = firstValue(product, ['sale_price','discounted_price','indirimli_fiyat','selling_price','fiyat']);
+      const rawImages = firstValue(product, ['image_urls','images','resim_url’leri',"resim_url'leri"]);
+      let imageList = [];
+      if (Array.isArray(rawImages)) imageList = rawImages;
+      else if (typeof rawImages === 'string' && rawImages.trim()) {
+        try { imageList = JSON.parse(rawImages); } catch (_) { imageList = [rawImages]; }
+      }
+      const imageUrl = imageList.find(url => typeof url === 'string' && /^https?:\/\//i.test(url));
+      const imageMarkup = imageUrl
+        ? `<img src="${safeText(imageUrl)}" alt="${safeText(name)}" loading="lazy">`
+        : '<div class="product-placeholder">AYS CONCEPT</div>';
+
+      return `<article class="product">
+        ${imageMarkup}
+        <h3>${safeText(name)}</h3>
+        ${category ? `<p class="product-category">${safeText(category)}</p>` : ''}
+        ${formatPrice(price) ? `<p class="product-price">${formatPrice(price)}</p>` : ''}
+      </article>`;
+    }).join('');
+  } catch (error) {
+    console.error('AYS CONCEPT ürünleri yüklenemedi:', error);
+    container.innerHTML = '<p class="products-status">Ürünler şu anda yüklenemiyor. Lütfen daha sonra tekrar deneyin.</p>';
+  }
+})();
+</script>
+
+</body></html>
