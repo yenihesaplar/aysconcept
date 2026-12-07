@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AYS CONCEPT | Yönetim Paneli</title>
+<style>
+:root{--ink:#25221e;--muted:#77716a;--gold:#b18a45;--line:#e9e3d9;--bg:#f7f5f1;--white:#fff;--red:#a33b32;--green:#347653}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}header{background:#24211d;color:#fff;padding:20px max(20px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:21px;font-weight:800;letter-spacing:2px}.brand span{display:block;color:#d2b477;font-size:11px;letter-spacing:3px;font-weight:500;margin-top:3px}.tag{font-size:12px;color:#e8d8b8;border:1px solid #66563b;border-radius:30px;padding:6px 11px}main{max-width:1180px;margin:28px auto;padding:0 18px}.intro{margin-bottom:18px}.intro h1{font-size:27px;margin:0 0 5px}.intro p{margin:0;color:var(--muted)}.notice{background:#fff8e9;border:1px solid #ead8b4;border-radius:10px;padding:13px 16px;margin:16px 0 20px;color:#604b27;font-size:13px}.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.8fr);gap:20px;align-items:start}.panel{background:var(--white);border:1px solid var(--line);border-radius:13px;padding:21px;box-shadow:0 4px 16px #30271908;margin-bottom:18px}h2{font-size:18px;margin:0 0 16px}h3{font-size:15px;margin:0 0 13px;color:#5a4930}.section{padding-top:17px;margin-top:17px;border-top:1px solid var(--line)}.field{margin-bottom:13px;min-width:0}label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}input,textarea,select{width:100%;border:1px solid #dcd5ca;border-radius:8px;padding:10px 11px;font:inherit;background:#fff;color:var(--ink)}input:focus,textarea:focus,select:focus{outline:2px solid #d8c39b;border-color:var(--gold)}textarea{min-height:92px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.check{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:13px}.check input{width:auto;margin:0;accent-color:var(--gold)}.hint{font-size:12px;color:var(--muted);margin-top:5px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}button{border:0;border-radius:8px;padding:11px 16px;font-weight:700;cursor:pointer}.primary{background:var(--gold);color:#fff}.secondary{background:#eee9e0;color:#403a32}.primary:disabled{opacity:.55;cursor:not-allowed}.status{font-size:13px;color:var(--muted);margin-top:12px;min-height:20px}.empty{padding:24px 12px;text-align:center;color:var(--muted);background:#faf9f7;border:1px dashed #d9d1c5;border-radius:9px}.small{font-size:12px;color:var(--muted);margin-top:12px}.preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.preview img{width:76px;height:76px;object-fit:cover;border:1px solid var(--line);border-radius:7px}.side-note{font-size:13px;color:var(--muted);margin:0 0 12px}.required{color:var(--red)}
+@media(max-width:850px){.layout{grid-template-columns:1fr}}@media(max-width:560px){header{padding:16px}.two,.three,.checks{grid-template-columns:1fr}.panel{padding:16px}.intro h1{font-size:23px}}
+</style>
+</head>
+<body>
+<header><div class="brand">AYS CONCEPT<span>YÖNETİM PANELİ</span></div><div class="tag">Yönetici alanı</div></header>
+<main>
+<section class="intro"><h1>Ürün Yönetimi</h1><p>Ürün bilgilerini tek merkezden hazırlayın; seçtiğiniz pazaryerlerine aktarım için yönetin.</p></section>
+
+<section class="panel" id="authPanel">
+  <h2>Yönetici girişi</h2>
+  <p class="side-note">Ürün kayıtlarını görmek ve yönetmek için yönetici hesabınızla giriş yapın.</p>
+  <div class="two">
+    <div class="field"><label for="loginEmail">E-posta</label><input id="loginEmail" type="email" autocomplete="username" placeholder="E-posta adresiniz"></div>
+    <div class="field"><label for="loginPassword">Şifre</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Şifreniz"></div>
+  </div>
+  <div class="actions">
+    <button class="primary" type="button" id="loginBtn">Giriş yap</button>
+    <button class="secondary" type="button" id="logoutBtn" hidden>Çıkış yap</button>
+  </div>
+  <div class="status" id="authStatus" role="status">Giriş yapılmadı.</div>
+</section>
+
+<div class="notice"><strong>Bilgi:</strong> Yönetici girişi Supabase ile, ürün kayıtları Cloudflare API ve D1 veritabanı ile çalışır. Ek ürün alanları veritabanına kaydedilir. Ürün fotoğrafları optimize edilerek Supabase Storage alanında kalıcı saklanır.</div>
+<div class="layout">
+<div>
+<form id="productForm">
+<section class="panel"><h2>1. Temel ürün bilgileri</h2>
+<div class="two"><div class="field"><label for="sku">Stok kodu (SKU) <span class="required">*</span></label><input id="sku" name="sku" placeholder="Örn. AYS-001" required></div><div class="field"><label for="barcode">Barkod</label><input id="barcode" name="barcode" placeholder="Barkod numarası"></div></div>
+<div class="field"><label for="name">Ürün adı <span class="required">*</span></label><input id="name" name="name" placeholder="Ürün adını yazın" required></div>
+<div class="two"><div class="field"><label for="brand">Marka</label><input id="brand" name="brand" placeholder="Örn. AYS CONCEPT"></div><div class="field"><label for="category">Kategori</label><select id="category" name="category"><option value="">Kategori seçin</option><option>Ev Dekorasyonu</option><option>Yılbaşı Ürünleri</option><option>Oyuncak</option><option>Hediye</option><option>3D Tasarım Ürünleri</option><option>Diğer</option></select></div></div>
+<div class="field"><label for="description">Genel ürün açıklaması</label><textarea id="description" name="description" placeholder="Ürünün özelliklerini ve kullanım bilgilerini yazın"></textarea></div>
+</section>
+<section class="panel"><h2>2. Görseller ve ürün özellikleri</h2>
+<div class="field"><label for="images">Ürün görselleri</label><input id="images" name="images" type="file" accept="image/*" multiple><div class="hint">En fazla 4 fotoğraf seçebilirsiniz. Fotoğraflar WebP formatına dönüştürülerek Supabase Storage alanına yüklenir.</div><div id="imagePreview" class="preview"></div></div>
+<div class="two"><div class="field"><label for="color">Renk</label><input id="color" name="color" placeholder="Örn. Beyaz, gold"></div><div class="field"><label for="size">Beden / ölçü seçeneği</label><input id="size" name="size" placeholder="Örn. Standart, 15 cm"></div></div>
+<div class="three"><div class="field"><label for="width">En (cm)</label><input id="width" name="width" type="number" min="0" step="0.1"></div><div class="field"><label for="height">Boy (cm)</label><input id="height" name="height" type="number" min="0" step="0.1"></div><div class="field"><label for="depth">Yükseklik (cm)</label><input id="depth" name="depth" type="number" min="0" step="0.1"></div></div>
+<div class="two"><div class="field"><label for="weight">Ağırlık (gram)</label><input id="weight" name="weight" type="number" min="0" step="1"></div><div class="field"><label for="desi">Desi</label><input id="desi" name="desi" type="number" min="0" step="0.1"></div></div>
+<div class="field"><label for="vat">KDV oranı</label><select id="vat" name="vat"><option value="20">%20</option><option value="10">%10</option><option value="1">%1</option><option value="0">%0</option></select></div>
+</section>
+<section class="panel"><h2>3. Stok ve fiyat bilgileri</h2>
+<div class="two"><div class="field"><label for="purchase">Alış fiyatı (TL)</label><input id="purchase" name="purchase_price" type="number" min="0" step="0.01" value="0"></div><div class="field"><label for="sale">Genel satış fiyatı (TL)</label><input id="sale" name="sale_price" type="number" min="0" step="0.01" value="0"></div></div>
+<div class="two"><div class="field"><label for="stock">Mevcut stok adedi</label><input id="stock" name="stock_quantity" type="number" min="0" step="1" value="0"></div><div class="field"><label for="critical">Kritik stok seviyesi</label><input id="critical" name="critical_stock" type="number" min="0" step="1" value="2"></div></div>
+<div class="section"><h3>İnternet mağazası yayını</h3><label class="check"><input type="checkbox" id="isPublished" name="is_published"> AYS CONCEPT internet sitesinde yayınla</label><div class="hint">İşaretlenirse ürün mağazanın herkese açık ürün listesinde görünür. İşaretlenmezse taslak olarak kalır.</div></div>
+</section>
+<section class="panel"><h2>4. Satış kanalı seçimi</h2><p class="side-note">Ürünün yayınlanmasını istediğiniz mağazaları işaretleyin. Birden fazla kanal seçebilirsiniz. Entegrasyonlar tamamlandığında ürün yalnızca seçtiğiniz kanallara aktarılacak.</p>
+<div class="checks"><label class="check"><input type="checkbox" name="channels" value="trendyol"> Trendyol</label><label class="check"><input type="checkbox" name="channels" value="hepsiburada"> Hepsiburada</label><label class="check"><input type="checkbox" name="channels" value="n11"> N11</label><label class="check"><input type="checkbox" name="channels" value="idefix"> idefix</label><label class="check"><input type="checkbox" name="channels" value="website"> AYS CONCEPT web sitesi</label></div>
+<div class="hint" id="channelStatus">Henüz satış kanalı seçilmedi.</div>
+<div class="section"><h3>Kanala özel bilgiler (isteğe bağlı)</h3><div class="field"><label for="marketTitle">Ortak pazaryeri ürün başlığı</label><input id="marketTitle" name="marketplace_title" placeholder="Boş bırakılırsa genel ürün adı kullanılabilir"></div><div class="field"><label for="marketDescription">Ortak pazaryeri açıklaması</label><textarea id="marketDescription" name="marketplace_description" placeholder="Seçtiğiniz kanallarda kullanılacak özel açıklama"></textarea></div></div>
+<div class="actions"><button class="primary" type="submit" id="saveProductBtn" disabled>Ürünü kaydet</button><button class="secondary" type="button" id="cancelEditBtn" hidden>Düzenlemeyi iptal et</button><button class="secondary" type="reset">Formu temizle</button></div><div id="formStatus" class="status" role="status">Güvenli API bağlantısı kurulana kadar ürün kaydı kapalıdır.</div>
+</section>
+</form>
+</div>
+<aside>
+<section class="panel"><h2>Kayıtlı ürünler</h2><div class="actions"><button class="secondary" type="button" id="refreshProductsBtn" disabled>Listeyi yenile</button></div><div id="productList" class="empty">Ürünleri görmek için giriş yapın.</div><p class="small">Ürünleri kaydedebilir, yayın durumlarını görebilir ve silebilirsiniz. Fotoğraflar Supabase Storage alanında saklanır. Excel ile toplu aktarım sonraki aşamadadır.</p></section>
+<section class="panel"><h2>Sonraki entegrasyonlar</h2><p class="side-note">Merkezi stok ve sipariş senkronizasyonu için sırayla:</p><ul class="small"><li>Ürün görselleri için güvenli dosya depolama (tamamlandı)</li><li>Trendyol, Hepsiburada, N11 ve idefix ürün aktarımı</li><li>Excel ile toplu ürün aktarımı</li><li>Ürün fotoğraflarını kalıcı depolama (tamamlandı)</li><li>Ürün düzenleme ve toplu güncelleme</li><li>AYS CONCEPT web sitesi ürün yayını</li><li>Ortak stok ve sipariş senkronizasyonu</li></ul></section>
+</aside>
+</div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+  // Supabase proje URL'si ve publishable (anon) anahtarı.
+  // Publishable key'i Supabase > Project Settings > API Keys bölümünden alın.
+  const SUPABASE_URL = 'https://etmcdxzyltyllangnzgt.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Qa6xAyCJ1WtbqdrAQXKPGQ_W7BmWwcb';
+  const API_BASE = 'https://api.aysconcept.com.tr';
+
+  const $ = (id) => document.getElementById(id);
+  const authStatus = $('authStatus');
+  const formStatus = $('formStatus');
+  const loginBtn = $('loginBtn');
+  const logoutBtn = $('logoutBtn');
+  const saveBtn = $('saveProductBtn');
+  const refreshBtn = $('refreshProductsBtn');
+  const productList = $('productList');
+  const form = $('productForm');
+
+  let supabaseClient = null;
+  let currentSession = null;
+  let editingProductId = null;
+  let editingProductData = null;
+  let existingImages = [];
+
+  function setStatus(el, message, isError = false) {
+    el.textContent = message;
+    el.style.color = isError ? '#a33b32' : '';
+  }
+
+  function setLoggedIn(session) {
+    currentSession = session || null;
+    const loggedIn = !!(session && session.access_token);
+    saveBtn.disabled = !loggedIn;
+    refreshBtn.disabled = !loggedIn;
+    loginBtn.hidden = loggedIn;
+    logoutBtn.hidden = !loggedIn;
+    $('loginEmail').disabled = loggedIn;
+    $('loginPassword').disabled = loggedIn;
+    setStatus(authStatus, loggedIn ? 'Giriş başarılı. Ürünlerinizi yönetebilirsiniz.' : 'Giriş yapılmadı.');
+    if (loggedIn) loadProducts();
+    else {
+      productList.className = 'empty';
+      productList.textContent = 'Ürünleri görmek için giriş yapın.';
+    }
+  }
+
+  async function api(path, options = {}) {
+    if (!currentSession) throw new Error('Önce yönetici girişi yapın.');
+    const response = await fetch(API_BASE + path, {
+      ...options,
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + currentSession.access_token,
+        ...(options.headers || {})
+      }
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || data.message || ('API hatası: ' + response.status));
+    return data;
+  }
+
+  async function loadProducts() {
+    productList.className = 'empty';
+    productList.textContent = 'Ürünler yükleniyor...';
+    try {
+      const data = await api('/products');
+      const products = Array.isArray(data) ? data : (data.products || data.data || []);
+      if (!products.length) {
+        productList.className = 'empty';
+        productList.textContent = 'Henüz kayıtlı ürün yok. İlk ürününüzü ekleyebilirsiniz.';
+        return;
+      }
+      productList.className = '';
+      productList.replaceChildren();
+      products.forEach((p) => {
+        const card = document.createElement('div');
+        card.style.cssText = 'border:1px solid var(--line);border-radius:9px;padding:12px;margin-top:9px;background:#fff';
+        const title = document.createElement('strong');
+        title.textContent = p.name || 'İsimsiz ürün';
+        const details = document.createElement('div');
+        details.className = 'small';
+        const channels = Array.isArray(p.marketplace_channels) ? p.marketplace_channels.join(', ') : '';
+        const dimensions = [p.width_cm, p.height_cm, p.depth_cm].some(v => Number(v) > 0)
+          ? ` · Ölçü: ${p.width_cm || 0} × ${p.height_cm || 0} × ${p.depth_cm || 0} cm` : '';
+        const publication = document.createElement('div');
+        publication.className = 'small';
+        publication.style.fontWeight = '700';
+        publication.style.color = p.is_published ? 'var(--green)' : 'var(--muted)';
+        publication.textContent = p.is_published ? '● Web sitesinde yayında' : '● Taslak – web sitesinde görünmüyor';
+        details.textContent =
+          'SKU: ' + (p.sku || '-') +
+          ' · Barkod: ' + (p.barcode || '-') +
+          ' · Marka: ' + (p.brand || '-') +
+          ' · Kategori: ' + (p.category || '-') +
+          ' · Renk: ' + (p.color || '-') +
+          ' · Beden/Ölçü: ' + (p.size_option || '-') +
+          dimensions +
+          ' · Ağırlık: ' + (p.weight_g ?? 0) + ' g' +
+          ' · Desi: ' + (p.desi ?? 0) +
+          ' · KDV: %' + (p.vat_rate ?? 20) +
+          ' · Stok: ' + (p.stock_quantity ?? 0) +
+          ' · Kritik stok: ' + (p.critical_stock ?? 2) +
+          ' · Alış: ' + Number(p.purchase_price || 0).toLocaleString('tr-TR') + ' TL' +
+          ' · Satış: ' + Number(p.sale_price || 0).toLocaleString('tr-TR') + ' TL' +
+          (channels ? ' · Kanallar: ' + channels : '');
+        const edit = document.createElement('button');
+        edit.type = 'button';
+        edit.className = 'secondary';
+        edit.textContent = 'Düzenle';
+        edit.style.marginTop = '9px';
+        edit.addEventListener('click', () => editProduct(p));
+
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'secondary';
+        del.textContent = 'Sil';
+        del.style.marginTop = '9px';
+        del.addEventListener('click', async () => {
+          if (!confirm((p.name || 'Bu ürünü') + ' silmek istediğinize emin misiniz?')) return;
+          try {
+            await api('/products?id=' + encodeURIComponent(p.id), { method: 'DELETE' });
+            await loadProducts();
+            setStatus(formStatus, 'Ürün silindi.');
+          } catch (err) { setStatus(formStatus, err.message, true); }
+        });
+        card.append(title, publication, details, edit, del);
+        productList.appendChild(card);
+      });
+    } catch (err) {
+      productList.className = 'empty';
+      productList.textContent = 'Ürünler alınamadı: ' + err.message;
+    }
+  }
+
+  function renderImagePreview(newFiles = Array.from($('images').files || [])) {
+    const box = $('imagePreview');
+    box.replaceChildren();
+    existingImages.forEach((url, index) => {
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'position:relative;display:inline-flex;flex-direction:column;gap:4px';
+      const img = document.createElement('img');
+      img.src = url;
+      img.alt = 'Mevcut ürün fotoğrafı';
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'secondary';
+      remove.textContent = 'Kaldır';
+      remove.style.cssText = 'padding:5px 7px;font-size:11px';
+      remove.addEventListener('click', () => {
+        existingImages.splice(index, 1);
+        renderImagePreview();
+      });
+      wrap.append(img, remove);
+      box.appendChild(wrap);
+    });
+    newFiles.forEach((file) => {
+      if (!file.type.startsWith('image/')) return;
+      const img = document.createElement('img');
+      img.alt = file.name;
+      img.src = URL.createObjectURL(file);
+      box.appendChild(img);
+    });
+  }
+
+  function editProduct(p) {
+    editingProductId = p.id;
+    editingProductData = p;
+    existingImages = Array.isArray(p.image_urls) ? [...p.image_urls] : [];
+    const values = {
+      sku: p.sku, barcode: p.barcode, name: p.name, brand: p.brand,
+      category: p.category, description: p.description, color: p.color,
+      size: p.size_option, width: p.width_cm, height: p.height_cm,
+      depth: p.depth_cm, weight: p.weight_g, desi: p.desi, vat: p.vat_rate,
+      purchase: p.purchase_price, sale: p.sale_price, stock: p.stock_quantity,
+      critical: p.critical_stock, marketTitle: p.marketplace_title,
+      marketDescription: p.marketplace_description
+    };
+    Object.entries(values).forEach(([id, value]) => { $(id).value = value ?? ''; });
+    if (p.category && !Array.from($('category').options).some(o => o.value === p.category)) {
+      const option = document.createElement('option');
+      option.value = p.category; option.textContent = p.category;
+      $('category').appendChild(option);
+    }
+    $('isPublished').checked = !!p.is_published;
+    document.querySelectorAll('input[name="channels"]').forEach(el => {
+      el.checked = Array.isArray(p.marketplace_channels) && p.marketplace_channels.includes(el.value);
+    });
+    const selected = Array.from(document.querySelectorAll('input[name="channels"]:checked')).map(x => x.parentElement.textContent.trim());
+    $('channelStatus').textContent = selected.length ? 'Seçilen kanallar: ' + selected.join(', ') : 'Henüz satış kanalı seçilmedi.';
+    $('images').value = '';
+    renderImagePreview([]);
+    $('saveProductBtn').textContent = 'Ürünü güncelle';
+    $('cancelEditBtn').hidden = false;
+    setStatus(formStatus, (p.name || 'Ürün') + ' düzenleme için forma getirildi. Fotoğraf kaldırmak için küçük görselin altındaki Kaldır düğmesini kullanın.');
+    $('productForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function resetEditState() {
+    editingProductId = null;
+    editingProductData = null;
+    existingImages = [];
+    $('saveProductBtn').textContent = 'Ürünü kaydet';
+    $('cancelEditBtn').hidden = true;
+    $('imagePreview').replaceChildren();
+  }
+
+  function storagePathFromPublicUrl(publicUrl) {
+    const marker = '/storage/v1/object/public/ays-product-images/';
+    const index = String(publicUrl).indexOf(marker);
+    return index >= 0 ? decodeURIComponent(String(publicUrl).slice(index + marker.length)) : null;
+  }
+
+  // Görselleri tarayıcıda WebP formatına dönüştürüp boyutlandırır.
+  function optimizeImage(file, maxSide = 1200, quality = 0.82) {
+    return new Promise((resolve, reject) => {
+      const objectUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        const ctx = canvas.getContext('2d');
+        if (!ctx) { URL.revokeObjectURL(objectUrl); reject(new Error('Görsel dönüştürülemedi.')); return; }
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        canvas.toBlob((blob) => {
+          URL.revokeObjectURL(objectUrl);
+          if (!blob) { reject(new Error('WebP dönüştürme başarısız.')); return; }
+          resolve(blob);
+        }, 'image/webp', quality);
+      };
+      img.onerror = () => { URL.revokeObjectURL(objectUrl); reject(new Error('Görsel okunamadı: ' + file.name)); };
+      img.src = objectUrl;
+    });
+  }
+
+  async function uploadProductImages(files, sku) {
+    const selected = Array.from(files || []).slice(0, 4);
+    const urls = [];
+    const paths = [];
+    for (let i = 0; i < selected.length; i++) {
+      setStatus(formStatus, `Fotoğraf hazırlanıyor ve yükleniyor (${i + 1}/${selected.length})...`);
+      const blob = await optimizeImage(selected[i]);
+      const safeSku = String(sku).trim().replace(/[^a-zA-Z0-9_-]/g, '-').slice(0, 60) || 'urun';
+      const path = `${currentSession.user.id}/${safeSku}/${Date.now()}-${i + 1}.webp`;
+      const { error } = await supabaseClient.storage.from('ays-product-images').upload(path, blob, {
+        contentType: 'image/webp',
+        cacheControl: '31536000',
+        upsert: false
+      });
+      if (error) throw error;
+      paths.push(path);
+      const { data } = supabaseClient.storage.from('ays-product-images').getPublicUrl(path);
+      if (!data || !data.publicUrl) throw new Error('Fotoğrafın herkese açık adresi alınamadı.');
+      urls.push(data.publicUrl);
+    }
+    return { urls, paths };
+  }
+
+  async function login() {
+    if (!supabaseClient) {
+      setStatus(authStatus, 'Supabase anahtarı henüz eklenmemiş. Dosyanın başındaki ayar alanına publishable key girilmeli.', true);
+      return;
+    }
+    const email = $('loginEmail').value.trim();
+    const password = $('loginPassword').value;
+    if (!email || !password) {
+      setStatus(authStatus, 'E-posta ve şifrenizi girin.', true);
+      return;
+    }
+    loginBtn.disabled = true;
+    setStatus(authStatus, 'Giriş yapılıyor...');
+    try {
+      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      setLoggedIn(data.session);
+    } catch (err) {
+      setStatus(authStatus, 'Giriş başarısız: ' + err.message, true);
+    } finally { loginBtn.disabled = false; }
+  }
+
+  loginBtn.addEventListener('click', login);
+  $('loginPassword').addEventListener('keydown', (e) => { if (e.key === 'Enter') login(); });
+  logoutBtn.addEventListener('click', async () => {
+    if (supabaseClient) await supabaseClient.auth.signOut();
+    setLoggedIn(null);
+    setStatus(formStatus, 'Oturum kapatıldı.');
+  });
+  refreshBtn.addEventListener('click', loadProducts);
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!currentSession) {
+      setStatus(formStatus, 'Ürün kaydetmek için önce giriş yapın.', true);
+      return;
+    }
+    const sku = $('sku').value.trim();
+    const name = $('name').value.trim();
+    const selectedImages = Array.from($('images').files || []);
+    if (selectedImages.length + existingImages.length > 4) { setStatus(formStatus, 'Mevcut fotoğraflarla birlikte en fazla 4 fotoğraf olabilir. Önce bazı fotoğrafları kaldırın.', true); return; }
+    if (selectedImages.some(file => !file.type.startsWith('image/'))) { setStatus(formStatus, 'Lütfen yalnızca görsel dosyaları seçin.', true); return; }
+    if (!sku || !name) {
+      setStatus(formStatus, 'Stok kodu ve ürün adı zorunludur.', true);
+      return;
+    }
+    const payload = {
+      sku,
+      name,
+      barcode: $('barcode').value.trim(),
+      brand: $('brand').value.trim(),
+      category: $('category').value,
+      description: $('description').value.trim(),
+      color: $('color').value.trim(),
+      size_option: $('size').value.trim(),
+      width_cm: Number($('width').value || 0),
+      height_cm: Number($('height').value || 0),
+      depth_cm: Number($('depth').value || 0),
+      weight_g: Number($('weight').value || 0),
+      desi: Number($('desi').value || 0),
+      vat_rate: Number($('vat').value || 20),
+      purchase_price: Number($('purchase').value || 0),
+      sale_price: Number($('sale').value || 0),
+      stock_quantity: Number($('stock').value || 0),
+      critical_stock: Number($('critical').value || 2),
+      marketplace_channels: Array.from(document.querySelectorAll('input[name="channels"]:checked')).map((el) => el.value),
+      marketplace_title: $('marketTitle').value.trim(),
+      marketplace_description: $('marketDescription').value.trim(),
+      is_published: $('isPublished').checked,
+      image_urls: [...existingImages]
+    };
+    saveBtn.disabled = true;
+    let uploadedPaths = [];
+    try {
+      if (selectedImages.length) {
+        const uploaded = await uploadProductImages(selectedImages, sku);
+        payload.image_urls = [...existingImages, ...uploaded.urls];
+        uploadedPaths = uploaded.paths;
+      }
+      setStatus(formStatus, editingProductId ? 'Ürün güncelleniyor...' : 'Ürün kaydediliyor...');
+      const oldImages = editingProductData && Array.isArray(editingProductData.image_urls) ? editingProductData.image_urls : [];
+      const requestPath = editingProductId ? '/products?id=' + encodeURIComponent(editingProductId) : '/products';
+      await api(requestPath, { method: editingProductId ? 'PUT' : 'POST', body: JSON.stringify(payload) });
+      const removedUrls = oldImages.filter(url => !payload.image_urls.includes(url));
+      const removedPaths = removedUrls.map(storagePathFromPublicUrl).filter(Boolean);
+      if (removedPaths.length && supabaseClient) {
+        await supabaseClient.storage.from('ays-product-images').remove(removedPaths).catch(() => {});
+      }
+      setStatus(formStatus, editingProductId
+        ? (payload.is_published ? 'Ürün güncellendi. Web sitesinde yayınlandı.' : 'Ürün güncellendi. Taslak olarak saklandı.')
+        : (payload.is_published ? 'Ürün kaydedildi. Web sitesinde yayınlandı.' : 'Ürün kaydedildi. Taslak olarak saklandı.'));
+      form.reset();
+      resetEditState();
+      await loadProducts();
+    } catch (err) {
+      if (uploadedPaths.length && supabaseClient) {
+        await supabaseClient.storage.from('ays-product-images').remove(uploadedPaths).catch(() => {});
+      }
+      setStatus(formStatus, 'Kayıt başarısız: ' + err.message, true);
+    } finally { saveBtn.disabled = !currentSession; }
+  });
+
+  document.querySelectorAll('input[name="channels"]').forEach((el) => {
+    el.addEventListener('change', () => {
+      const selected = Array.from(document.querySelectorAll('input[name="channels"]:checked'))
+        .map((x) => x.parentElement.textContent.trim());
+      $('channelStatus').textContent = selected.length
+        ? 'Seçilen kanallar: ' + selected.join(', ')
+        : 'Henüz satış kanalı seçilmedi.';
+    });
+  });
+  $('images').addEventListener('change', function() {
+    if (this.files.length + existingImages.length > 4) {
+      setStatus(formStatus, 'Mevcut fotoğraflarla birlikte en fazla 4 fotoğraf olabilir.', true);
+      this.value = '';
+      renderImagePreview([]);
+      return;
+    }
+    renderImagePreview(Array.from(this.files));
+  });
+  form.addEventListener('reset', () => { setTimeout(() => { resetEditState(); }, 0); });
+  $('cancelEditBtn').addEventListener('click', () => { form.reset(); setStatus(formStatus, 'Düzenleme iptal edildi.'); });
+
+  if (window.supabase && SUPABASE_PUBLISHABLE_KEY !== 'BURAYA_SUPABASE_PUBLISHABLE_KEY') {
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    supabaseClient.auth.getSession().then(({ data }) => setLoggedIn(data.session));
+    supabaseClient.auth.onAuthStateChange((_event, session) => setLoggedIn(session));
+  } else {
+    setStatus(authStatus, 'Bir defalık kurulum: SUPABASE_PUBLISHABLE_KEY alanına Supabase publishable key değerini ekleyin.', true);
+  }
+})();
+</script>
+
+</body></html>
