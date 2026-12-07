@@ -28,7 +28,7 @@
   <div class="status" id="authStatus" role="status">Giriş yapılmadı.</div>
 </section>
 
-<div class="notice"><strong>Bilgi:</strong> Yönetici girişi Supabase ile, ürün kayıtları Cloudflare API ve D1 veritabanı ile çalışır. Ek ürün alanları veritabanına kaydedilir. Fotoğrafların kalıcı depolanması, ürün düzenleme ve Excel ile toplu aktarım sonraki aşamadadır.</div>
+<div class="notice"><strong>Bilgi:</strong> Yönetici girişi Supabase ile, ürün kayıtları Cloudflare API ve D1 veritabanı ile çalışır. Ek ürün alanları veritabanına kaydedilir. Ürün fotoğrafları optimize edilerek Supabase Storage alanında kalıcı saklanır.</div>
 <div class="layout">
 <div>
 <form id="productForm">
@@ -39,7 +39,7 @@
 <div class="field"><label for="description">Genel ürün açıklaması</label><textarea id="description" name="description" placeholder="Ürünün özelliklerini ve kullanım bilgilerini yazın"></textarea></div>
 </section>
 <section class="panel"><h2>2. Görseller ve ürün özellikleri</h2>
-<div class="field"><label for="images">Ürün görselleri</label><input id="images" name="images" type="file" accept="image/*" multiple><div class="hint">Birden fazla fotoğraf seçebilirsiniz. Şimdilik yalnızca bu ekranda önizlenir.</div><div id="imagePreview" class="preview"></div></div>
+<div class="field"><label for="images">Ürün görselleri</label><input id="images" name="images" type="file" accept="image/*" multiple><div class="hint">En fazla 4 fotoğraf seçebilirsiniz. Fotoğraflar WebP formatına dönüştürülerek Supabase Storage alanına yüklenir.</div><div id="imagePreview" class="preview"></div></div>
 <div class="two"><div class="field"><label for="color">Renk</label><input id="color" name="color" placeholder="Örn. Beyaz, gold"></div><div class="field"><label for="size">Beden / ölçü seçeneği</label><input id="size" name="size" placeholder="Örn. Standart, 15 cm"></div></div>
 <div class="three"><div class="field"><label for="width">En (cm)</label><input id="width" name="width" type="number" min="0" step="0.1"></div><div class="field"><label for="height">Boy (cm)</label><input id="height" name="height" type="number" min="0" step="0.1"></div><div class="field"><label for="depth">Yükseklik (cm)</label><input id="depth" name="depth" type="number" min="0" step="0.1"></div></div>
 <div class="two"><div class="field"><label for="weight">Ağırlık (gram)</label><input id="weight" name="weight" type="number" min="0" step="1"></div><div class="field"><label for="desi">Desi</label><input id="desi" name="desi" type="number" min="0" step="0.1"></div></div>
@@ -59,8 +59,8 @@
 </form>
 </div>
 <aside>
-<section class="panel"><h2>Kayıtlı ürünler</h2><div class="actions"><button class="secondary" type="button" id="refreshProductsBtn" disabled>Listeyi yenile</button></div><div id="productList" class="empty">Ürünleri görmek için giriş yapın.</div><p class="small">Ürünleri kaydedebilir, yayın durumlarını görebilir ve silebilirsiniz. Fotoğraflar şu an yalnızca önizlenir; kalıcı görsel yükleme ve Excel ile toplu aktarım sonraki aşamadadır.</p></section>
-<section class="panel"><h2>Sonraki entegrasyonlar</h2><p class="side-note">Merkezi stok ve sipariş senkronizasyonu için sırayla:</p><ul class="small"><li>Ürün görselleri için güvenli dosya depolama</li><li>Trendyol, Hepsiburada, N11 ve idefix ürün aktarımı</li><li>Excel ile toplu ürün aktarımı</li><li>Ürün fotoğraflarını kalıcı depolama</li><li>Ürün düzenleme ve toplu güncelleme</li><li>AYS CONCEPT web sitesi ürün yayını</li><li>Ortak stok ve sipariş senkronizasyonu</li></ul></section>
+<section class="panel"><h2>Kayıtlı ürünler</h2><div class="actions"><button class="secondary" type="button" id="refreshProductsBtn" disabled>Listeyi yenile</button></div><div id="productList" class="empty">Ürünleri görmek için giriş yapın.</div><p class="small">Ürünleri kaydedebilir, yayın durumlarını görebilir ve silebilirsiniz. Fotoğraflar Supabase Storage alanında saklanır. Excel ile toplu aktarım sonraki aşamadadır.</p></section>
+<section class="panel"><h2>Sonraki entegrasyonlar</h2><p class="side-note">Merkezi stok ve sipariş senkronizasyonu için sırayla:</p><ul class="small"><li>Ürün görselleri için güvenli dosya depolama (tamamlandı)</li><li>Trendyol, Hepsiburada, N11 ve idefix ürün aktarımı</li><li>Excel ile toplu ürün aktarımı</li><li>Ürün fotoğraflarını kalıcı depolama (tamamlandı)</li><li>Ürün düzenleme ve toplu güncelleme</li><li>AYS CONCEPT web sitesi ürün yayını</li><li>Ortak stok ve sipariş senkronizasyonu</li></ul></section>
 </aside>
 </div>
 </main>
@@ -190,6 +190,53 @@
     }
   }
 
+  // Görselleri tarayıcıda WebP formatına dönüştürüp boyutlandırır.
+  function optimizeImage(file, maxSide = 1200, quality = 0.82) {
+    return new Promise((resolve, reject) => {
+      const objectUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        const ctx = canvas.getContext('2d');
+        if (!ctx) { URL.revokeObjectURL(objectUrl); reject(new Error('Görsel dönüştürülemedi.')); return; }
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        canvas.toBlob((blob) => {
+          URL.revokeObjectURL(objectUrl);
+          if (!blob) { reject(new Error('WebP dönüştürme başarısız.')); return; }
+          resolve(blob);
+        }, 'image/webp', quality);
+      };
+      img.onerror = () => { URL.revokeObjectURL(objectUrl); reject(new Error('Görsel okunamadı: ' + file.name)); };
+      img.src = objectUrl;
+    });
+  }
+
+  async function uploadProductImages(files, sku) {
+    const selected = Array.from(files || []).slice(0, 4);
+    const urls = [];
+    const paths = [];
+    for (let i = 0; i < selected.length; i++) {
+      setStatus(formStatus, `Fotoğraf hazırlanıyor ve yükleniyor (${i + 1}/${selected.length})...`);
+      const blob = await optimizeImage(selected[i]);
+      const safeSku = String(sku).trim().replace(/[^a-zA-Z0-9_-]/g, '-').slice(0, 60) || 'urun';
+      const path = `${currentSession.user.id}/${safeSku}/${Date.now()}-${i + 1}.webp`;
+      const { error } = await supabaseClient.storage.from('ays-product-images').upload(path, blob, {
+        contentType: 'image/webp',
+        cacheControl: '31536000',
+        upsert: false
+      });
+      if (error) throw error;
+      paths.push(path);
+      const { data } = supabaseClient.storage.from('ays-product-images').getPublicUrl(path);
+      if (!data || !data.publicUrl) throw new Error('Fotoğrafın herkese açık adresi alınamadı.');
+      urls.push(data.publicUrl);
+    }
+    return { urls, paths };
+  }
+
   async function login() {
     if (!supabaseClient) {
       setStatus(authStatus, 'Supabase anahtarı henüz eklenmemiş. Dosyanın başındaki ayar alanına publishable key girilmeli.', true);
@@ -229,6 +276,9 @@
     }
     const sku = $('sku').value.trim();
     const name = $('name').value.trim();
+    const selectedImages = Array.from($('images').files || []);
+    if (selectedImages.length > 4) { setStatus(formStatus, 'En fazla 4 fotoğraf seçebilirsiniz.', true); return; }
+    if (selectedImages.some(file => !file.type.startsWith('image/'))) { setStatus(formStatus, 'Lütfen yalnızca görsel dosyaları seçin.', true); return; }
     if (!sku || !name) {
       setStatus(formStatus, 'Stok kodu ve ürün adı zorunludur.', true);
       return;
@@ -259,14 +309,23 @@
       image_urls: []
     };
     saveBtn.disabled = true;
-    setStatus(formStatus, 'Ürün kaydediliyor...');
+    let uploadedPaths = [];
     try {
+      if (selectedImages.length) {
+        const uploaded = await uploadProductImages(selectedImages, sku);
+        payload.image_urls = uploaded.urls;
+        uploadedPaths = uploaded.paths;
+      }
+      setStatus(formStatus, 'Ürün kaydediliyor...');
       await api('/products', { method: 'POST', body: JSON.stringify(payload) });
       setStatus(formStatus, payload.is_published ? 'Ürün kaydedildi. Web sitesinde yayınlandı.' : 'Ürün kaydedildi. Taslak olarak saklandı.');
       form.reset();
       $('imagePreview').innerHTML = '';
       await loadProducts();
     } catch (err) {
+      if (uploadedPaths.length && supabaseClient) {
+        await supabaseClient.storage.from('ays-product-images').remove(uploadedPaths).catch(() => {});
+      }
       setStatus(formStatus, 'Kayıt başarısız: ' + err.message, true);
     } finally { saveBtn.disabled = !currentSession; }
   });
@@ -283,6 +342,11 @@
   $('images').addEventListener('change', function() {
     const box = $('imagePreview');
     box.innerHTML = '';
+    if (this.files.length > 4) {
+      setStatus(formStatus, 'En fazla 4 fotoğraf seçebilirsiniz.', true);
+      this.value = '';
+      return;
+    }
     Array.from(this.files).forEach((file) => {
       if (!file.type.startsWith('image/')) return;
       const img = document.createElement('img');
