@@ -59,12 +59,21 @@
 </form>
 </div>
 <aside>
+<section class="panel" id="excelImportPanel">
+  <h2>Excel'den toplu ürün yükle</h2>
+  <p class="side-note">Excel şablonunu seçin. Ürünler fotoğrafsız olarak eklenir; fotoğrafları daha sonra her ürünün <strong>Düzenle</strong> bölümünden yükleyebilirsiniz.</p>
+  <div class="field"><label for="excelFile">Excel dosyası (.xlsx)</label><input id="excelFile" type="file" accept=".xlsx,.xls"></div>
+  <div class="hint">Yalnızca yeni ürünler eklenir. Aynı SKU sistemde varsa veya dosyada tekrar ediyorsa o satır atlanır. Hiçbir mevcut ürün güncellenmez veya silinmez.</div>
+  <div class="actions"><button class="secondary" type="button" id="previewExcelBtn" disabled>Excel'i kontrol et</button><button class="primary" type="button" id="importExcelBtn" disabled>Yeni ürünleri yükle</button></div>
+  <div id="excelPreview" class="status" role="status">Excel yüklemek için önce yönetici girişi yapın.</div>
+</section>
 <section class="panel"><h2>Kayıtlı ürünler</h2><div class="actions"><button class="secondary" type="button" id="refreshProductsBtn" disabled>Listeyi yenile</button></div><div id="productList" class="empty">Ürünleri görmek için giriş yapın.</div><p class="small">Ürünleri kaydedebilir, yayın durumlarını görebilir ve silebilirsiniz. Fotoğraflar Supabase Storage alanında saklanır. Excel ile toplu aktarım sonraki aşamadadır.</p></section>
 <section class="panel"><h2>Sonraki entegrasyonlar</h2><p class="side-note">Merkezi stok ve sipariş senkronizasyonu için sırayla:</p><ul class="small"><li>Ürün görselleri için güvenli dosya depolama (tamamlandı)</li><li>Trendyol, Hepsiburada, N11 ve idefix ürün aktarımı</li><li>Excel ile toplu ürün aktarımı</li><li>Ürün fotoğraflarını kalıcı depolama (tamamlandı)</li><li>Ürün düzenleme ve toplu güncelleme</li><li>AYS CONCEPT web sitesi ürün yayını</li><li>Ortak stok ve sipariş senkronizasyonu</li></ul></section>
 </aside>
 </div>
 </main>
 
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (() => {
@@ -83,6 +92,12 @@
   const refreshBtn = $('refreshProductsBtn');
   const productList = $('productList');
   const form = $('productForm');
+  const excelFile = $('excelFile');
+  const previewExcelBtn = $('previewExcelBtn');
+  const importExcelBtn = $('importExcelBtn');
+  const excelPreview = $('excelPreview');
+  let excelRows = [];
+  let excelPreviewValid = false;
 
   let supabaseClient = null;
   let currentSession = null;
@@ -100,6 +115,8 @@
     const loggedIn = !!(session && session.access_token);
     saveBtn.disabled = !loggedIn;
     refreshBtn.disabled = !loggedIn;
+    previewExcelBtn.disabled = !loggedIn || !excelFile.files.length;
+    importExcelBtn.disabled = true;
     loginBtn.hidden = loggedIn;
     logoutBtn.hidden = !loggedIn;
     $('loginEmail').disabled = loggedIn;
@@ -324,6 +341,168 @@
     }
     return { urls, paths };
   }
+
+  function normalizeHeader(value) {
+    return String(value || '').trim().toLocaleLowerCase('tr-TR')
+      .replace(/[ıİ]/g, 'i').replace(/[ğĞ]/g, 'g').replace(/[üÜ]/g, 'u')
+      .replace(/[şŞ]/g, 's').replace(/[öÖ]/g, 'o').replace(/[çÇ]/g, 'c')
+      .replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+
+  function readCell(row, headerMap, label) {
+    const key = normalizeHeader(label);
+    const index = headerMap.get(key);
+    return index === undefined ? '' : row[index];
+  }
+
+  function textValue(value) { return value == null ? '' : String(value).trim(); }
+  function numberValue(value, fallback = 0) {
+    if (value == null || value === '') return fallback;
+    if (typeof value === 'number') return Number.isFinite(value) ? value : fallback;
+    const n = Number(String(value).trim().replace(/\s/g, '').replace(/\.(?=\d{3}(?:\D|$))/g, '').replace(',', '.'));
+    return Number.isFinite(n) ? n : fallback;
+  }
+  function yesValue(value) {
+    const v = normalizeHeader(value);
+    return ['evet', 'yes', 'true', '1', 'yayinda'].includes(v);
+  }
+  function parseChannels(value) {
+    const raw = textValue(value).toLocaleLowerCase('tr-TR');
+    const parts = raw.split(/[;,|]+/).map(x => x.trim()).filter(Boolean);
+    const aliases = {
+      'trendyol':'trendyol', 'etsy':'etsy', 'hepsiburada':'hepsiburada',
+      'n11':'n11', 'ciceksepeti':'ciceksepeti', 'cicek sepeti':'ciceksepeti',
+      'web sitesi':'website', 'ays concept web sitesi':'website', 'website':'website'
+    };
+    return [...new Set(parts.map(x => aliases[normalizeHeader(x)]).filter(Boolean))];
+  }
+  function parseDimensions(value) {
+    const nums = String(value || '').match(/\d+(?:[.,]\d+)?/g) || [];
+    return nums.slice(0, 3).map(x => Number(x.replace(',', '.')) || 0);
+  }
+
+  function rowToProduct(row, headerMap) {
+    const sku = textValue(readCell(row, headerMap, 'Ürün Kodu (SKU)'));
+    const name = textValue(readCell(row, headerMap, 'Ürün Adı'));
+    const dimensions = parseDimensions(readCell(row, headerMap, 'Boyutlar'));
+    const channels = parseChannels(readCell(row, headerMap, 'Satış Kanalı'));
+    const firstChannel = channels[0] || '';
+    const channelFields = {
+      trendyol: ['Trendyol Başlığı', 'Trendyol Açıklaması'],
+      etsy: ['Etsy Başlığı', 'Etsy Açıklaması'],
+      hepsiburada: ['Hepsiburada Başlığı', 'Hepsiburada Açıklaması'],
+      n11: ['N11 Başlığı', 'N11 Açıklaması'],
+      ciceksepeti: ['ÇiçekSepeti Başlığı', 'ÇiçekSepeti Açıklaması']
+    };
+    const specific = channelFields[firstChannel] || [];
+    const marketplaceTitle = specific.length ? textValue(readCell(row, headerMap, specific[0])) : '';
+    const marketplaceDescription = specific.length ? textValue(readCell(row, headerMap, specific[1])) : '';
+    return {
+      sku, name,
+      barcode: textValue(readCell(row, headerMap, 'Barkod')),
+      brand: textValue(readCell(row, headerMap, 'Marka')),
+      category: textValue(readCell(row, headerMap, 'Kategori')),
+      description: textValue(readCell(row, headerMap, 'Açıklama')),
+      color: textValue(readCell(row, headerMap, 'Renk')),
+      size_option: textValue(readCell(row, headerMap, 'Beden / Ölçü')),
+      width_cm: dimensions[0] || 0,
+      height_cm: dimensions[1] || 0,
+      depth_cm: dimensions[2] || 0,
+      weight_g: Math.round(numberValue(readCell(row, headerMap, 'Ağırlık (kg)')) * 1000),
+      desi: numberValue(readCell(row, headerMap, 'Desi')),
+      vat_rate: numberValue(readCell(row, headerMap, 'KDV (%)'), 20),
+      purchase_price: numberValue(readCell(row, headerMap, 'Alış Fiyatı (TL)')),
+      sale_price: numberValue(readCell(row, headerMap, 'Satış Fiyatı (TL)')),
+      stock_quantity: Math.max(0, Math.round(numberValue(readCell(row, headerMap, 'Stok')))),
+      critical_stock: Math.max(0, Math.round(numberValue(readCell(row, headerMap, 'Kritik Stok'), 2))),
+      marketplace_channels: channels,
+      marketplace_title: marketplaceTitle || name,
+      marketplace_description: marketplaceDescription || textValue(readCell(row, headerMap, 'Açıklama')),
+      is_published: yesValue(readCell(row, headerMap, 'Yayında mı? (Evet/Hayır)')),
+      image_urls: []
+    };
+  }
+
+  async function inspectExcel() {
+    excelPreviewValid = false;
+    importExcelBtn.disabled = true;
+    if (!currentSession) { setStatus(excelPreview, 'Excel yüklemek için önce yönetici girişi yapın.', true); return; }
+    const file = excelFile.files && excelFile.files[0];
+    if (!file) { setStatus(excelPreview, 'Lütfen bir Excel dosyası seçin.', true); return; }
+    if (!window.XLSX) { setStatus(excelPreview, 'Excel okuma kütüphanesi yüklenemedi. Sayfayı yenileyip tekrar deneyin.', true); return; }
+    try {
+      const buffer = await file.arrayBuffer();
+      const workbook = XLSX.read(buffer, { type: 'array' });
+      const sheet = workbook.Sheets['Ürünler'] || workbook.Sheets[workbook.SheetNames[0]];
+      if (!sheet) throw new Error('Excel içinde okunabilir sayfa bulunamadı.');
+      const matrix = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+      if (matrix.length < 2) throw new Error('Excel dosyasında ürün satırı bulunamadı.');
+      const headers = matrix[0].map(normalizeHeader);
+      const headerMap = new Map(headers.map((h, i) => [h, i]));
+      if (!headerMap.has(normalizeHeader('Ürün Kodu (SKU)')) || !headerMap.has(normalizeHeader('Ürün Adı'))) {
+        throw new Error('Gerekli sütunlar bulunamadı. Hazırladığımız AYS CONCEPT şablonunu kullanın.');
+      }
+      const rows = matrix.slice(1).filter(r => r.some(v => textValue(v) !== ''));
+      excelRows = rows.map(r => rowToProduct(r, headerMap));
+      const missing = excelRows.filter(p => !p.sku || !p.name).length;
+      const seen = new Set();
+      const duplicatesInFile = new Set();
+      excelRows.forEach(p => { const k = p.sku.toLocaleLowerCase('tr-TR'); if (seen.has(k)) duplicatesInFile.add(k); seen.add(k); });
+      const existingData = await api('/products');
+      const existingProducts = Array.isArray(existingData) ? existingData : (existingData.products || existingData.data || []);
+      const existingSkus = new Set(existingProducts.map(p => String(p.sku || '').toLocaleLowerCase('tr-TR')));
+      const alreadyExists = excelRows.filter(p => p.sku && existingSkus.has(p.sku.toLocaleLowerCase('tr-TR'))).length;
+      const duplicateRows = excelRows.filter(p => p.sku && duplicatesInFile.has(p.sku.toLocaleLowerCase('tr-TR'))).length;
+      const validCount = excelRows.filter(p => p.sku && p.name && !existingSkus.has(p.sku.toLocaleLowerCase('tr-TR')) && !duplicatesInFile.has(p.sku.toLocaleLowerCase('tr-TR'))).length;
+      excelRows._existingSkus = existingSkus;
+      excelRows._duplicateSkus = duplicatesInFile;
+      excelPreviewValid = validCount > 0;
+      importExcelBtn.disabled = !excelPreviewValid;
+      setStatus(excelPreview, `Kontrol tamamlandı: ${excelRows.length} satır bulundu. ${validCount} yeni ürün yüklenebilir. ${missing} satırda ürün kodu/adı eksik, ${alreadyExists} ürün kodu sistemde mevcut, ${duplicateRows} satır dosya içinde tekrarlı. Bu satırlar atlanacak. Fotoğraflar yüklenmeyecek; sonradan Düzenle bölümünden ekleyebilirsiniz.`);
+    } catch (err) {
+      excelRows = [];
+      setStatus(excelPreview, 'Excel okunamadı: ' + err.message, true);
+    }
+  }
+
+  async function importExcelProducts() {
+    if (!currentSession || !excelPreviewValid || !excelRows.length) return;
+    const existingSkus = excelRows._existingSkus || new Set();
+    const duplicateSkus = excelRows._duplicateSkus || new Set();
+    const toImport = excelRows.filter(p => p.sku && p.name && !existingSkus.has(p.sku.toLocaleLowerCase('tr-TR')) && !duplicateSkus.has(p.sku.toLocaleLowerCase('tr-TR')));
+    if (!toImport.length) { setStatus(excelPreview, 'Yüklenecek yeni ürün bulunamadı.', true); return; }
+    if (!confirm(`${toImport.length} yeni ürün fotoğrafsız olarak eklenecek. Mevcut ürünlere dokunulmayacak. Devam edilsin mi?`)) return;
+    importExcelBtn.disabled = true;
+    previewExcelBtn.disabled = true;
+    let success = 0;
+    const errors = [];
+    for (let i = 0; i < toImport.length; i++) {
+      const product = toImport[i];
+      setStatus(excelPreview, `Ürünler yükleniyor: ${i + 1}/${toImport.length} – ${product.name}`);
+      try {
+        await api('/products', { method: 'POST', body: JSON.stringify(product) });
+        success++;
+      } catch (err) {
+        errors.push(`${product.sku}: ${err.message}`);
+      }
+    }
+    await loadProducts();
+    const summary = `İşlem tamamlandı. ${success} ürün eklendi, ${errors.length} ürün eklenemedi. Fotoğrafları daha sonra ürün listesinden Düzenle ile ekleyebilirsiniz.`;
+    setStatus(excelPreview, errors.length ? summary + ' Hatalar: ' + errors.slice(0, 5).join(' | ') : summary, errors.length > 0);
+    previewExcelBtn.disabled = false;
+    importExcelBtn.disabled = true;
+    excelPreviewValid = false;
+  }
+
+  excelFile.addEventListener('change', () => {
+    previewExcelBtn.disabled = !currentSession || !excelFile.files.length;
+    importExcelBtn.disabled = true;
+    excelRows = [];
+    excelPreviewValid = false;
+    setStatus(excelPreview, excelFile.files.length ? "Dosya seçildi. Önce Excel kontrol düğmesine basın." : 'Excel dosyası seçilmedi.');
+  });
+  previewExcelBtn.addEventListener('click', inspectExcel);
+  importExcelBtn.addEventListener('click', importExcelProducts);
 
   async function login() {
     if (!supabaseClient) {
