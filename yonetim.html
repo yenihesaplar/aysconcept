@@ -61,7 +61,10 @@
 <aside>
 <section class="panel" id="excelImportPanel">
   <h2>Excel'den toplu ürün yükle</h2>
-  <p class="side-note">Excel şablonunu seçin. Ürünler fotoğrafsız olarak eklenir; fotoğrafları daha sonra her ürünün <strong>Düzenle</strong> bölümünden yükleyebilirsiniz.</p>
+  <p class="side-note">Excel şablonunu indirin, ürün bilgilerinizi doldurun ve dosyayı buradan yükleyin. Ürünler fotoğrafsız olarak eklenir; fotoğrafları daha sonra her ürünün <strong>Düzenle</strong> bölümünden yükleyebilirsiniz.</p>
+  <div class="actions" style="margin-top:0;margin-bottom:14px">
+    <a class="secondary" href="AYS_CONCEPT_Toplu_Urun_Yukleme_Sablonu.xlsx" download="AYS_CONCEPT_Toplu_Urun_Yukleme_Sablonu.xlsx" style="display:inline-block;text-decoration:none">↓ Şablonu indir</a>
+  </div>
   <div class="field"><label for="excelFile">Excel dosyası (.xlsx)</label><input id="excelFile" type="file" accept=".xlsx,.xls"></div>
   <div class="hint">Yalnızca yeni ürünler eklenir. Aynı SKU sistemde varsa veya dosyada tekrar ediyorsa o satır atlanır. Hiçbir mevcut ürün güncellenmez veya silinmez.</div>
   <div class="actions"><button class="secondary" type="button" id="previewExcelBtn" disabled>Excel'i kontrol et</button><button class="primary" type="button" id="importExcelBtn" disabled>Yeni ürünleri yükle</button></div>
