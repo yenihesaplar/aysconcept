@@ -6,6 +6,7 @@
 <style>
 :root{--ink:#25221e;--muted:#77716a;--gold:#b18a45;--line:#e9e3d9;--bg:#f7f5f1;--white:#fff;--red:#a33b32;--green:#347653}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}header{background:#24211d;color:#fff;padding:20px max(20px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:21px;font-weight:800;letter-spacing:2px}.brand span{display:block;color:#d2b477;font-size:11px;letter-spacing:3px;font-weight:500;margin-top:3px}.tag{font-size:12px;color:#e8d8b8;border:1px solid #66563b;border-radius:30px;padding:6px 11px}main{max-width:1180px;margin:28px auto;padding:0 18px}.intro{margin-bottom:18px}.intro h1{font-size:27px;margin:0 0 5px}.intro p{margin:0;color:var(--muted)}.notice{background:#fff8e9;border:1px solid #ead8b4;border-radius:10px;padding:13px 16px;margin:16px 0 20px;color:#604b27;font-size:13px}.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.8fr);gap:20px;align-items:start}.panel{background:var(--white);border:1px solid var(--line);border-radius:13px;padding:21px;box-shadow:0 4px 16px #30271908;margin-bottom:18px}h2{font-size:18px;margin:0 0 16px}h3{font-size:15px;margin:0 0 13px;color:#5a4930}.section{padding-top:17px;margin-top:17px;border-top:1px solid var(--line)}.field{margin-bottom:13px;min-width:0}label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}input,textarea,select{width:100%;border:1px solid #dcd5ca;border-radius:8px;padding:10px 11px;font:inherit;background:#fff;color:var(--ink)}input:focus,textarea:focus,select:focus{outline:2px solid #d8c39b;border-color:var(--gold)}textarea{min-height:92px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.check{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:13px}.check input{width:auto;margin:0;accent-color:var(--gold)}.hint{font-size:12px;color:var(--muted);margin-top:5px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}button{border:0;border-radius:8px;padding:11px 16px;font-weight:700;cursor:pointer}.primary{background:var(--gold);color:#fff}.secondary{background:#eee9e0;color:#403a32}.primary:disabled{opacity:.55;cursor:not-allowed}.status{font-size:13px;color:var(--muted);margin-top:12px;min-height:20px}.empty{padding:24px 12px;text-align:center;color:var(--muted);background:#faf9f7;border:1px dashed #d9d1c5;border-radius:9px}.small{font-size:12px;color:var(--muted);margin-top:12px}.preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.preview img{width:76px;height:76px;object-fit:cover;border:1px solid var(--line);border-radius:7px}.side-note{font-size:13px;color:var(--muted);margin:0 0 12px}.required{color:var(--red)}
+.table-tools{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:10px 0 14px}.table-tools input{max-width:360px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:#fff}.product-table{width:100%;min-width:1120px;border-collapse:separate;border-spacing:0;font-size:13px}.product-table th,.product-table td{padding:10px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}.product-table th{position:sticky;top:0;background:#f6f2eb;color:#514635;z-index:1;white-space:nowrap}.product-table tr:last-child td{border-bottom:0}.product-table input[type=number],.product-table input[type=text]{min-width:78px;padding:7px 8px;font-size:13px}.product-table .product-name{min-width:190px;max-width:260px;white-space:normal;font-weight:700}.product-table .channel-cell{text-align:center}.product-table .channel-cell input{width:auto;accent-color:var(--gold)}.row-actions{display:flex;gap:6px}.row-actions button{padding:7px 9px;font-size:12px;white-space:nowrap}.table-status{font-size:12px;color:var(--muted);min-height:18px;margin-top:8px}.pagination{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:12px}.pagination button{padding:7px 11px}.pagination button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:850px){.layout{grid-template-columns:1fr}}@media(max-width:560px){header{padding:16px}.two,.three,.checks{grid-template-columns:1fr}.panel{padding:16px}.intro h1{font-size:23px}}
 </style>
 </head>
@@ -57,6 +58,14 @@
 <div class="actions"><button class="primary" type="submit" id="saveProductBtn" disabled>Ürünü kaydet</button><button class="secondary" type="button" id="cancelEditBtn" hidden>Düzenlemeyi iptal et</button><button class="secondary" type="reset">Formu temizle</button></div><div id="formStatus" class="status" role="status">Güvenli API bağlantısı kurulana kadar ürün kaydı kapalıdır.</div>
 </section>
 </form>
+<section class="panel" id="productTablePanel">
+  <h2>Kayıtlı ürünler – Hızlı yönetim tablosu</h2>
+  <p class="side-note">Stok, alış/satış fiyatı ve yayın kanallarını ürünün detayına girmeden düzenleyin. Değişiklikleri her satırın Kaydet düğmesiyle kaydedin.</p>
+  <div class="table-tools"><input id="productSearch" type="search" placeholder="Ürün adı veya SKU ile ara"><button class="secondary" type="button" id="refreshProductsBtn" disabled>Listeyi yenile</button></div>
+  <div id="productList" class="empty">Ürünleri görmek için giriş yapın.</div>
+  <div id="productTableStatus" class="table-status" role="status"></div>
+  <div class="pagination"><button class="secondary" type="button" id="prevProductsPage" disabled>Önceki</button><span id="productsPageInfo" class="small">Sayfa 1</span><button class="secondary" type="button" id="nextProductsPage" disabled>Sonraki</button></div>
+</section>
 </div>
 <aside>
 <section class="panel" id="excelImportPanel">
@@ -70,7 +79,6 @@
   <div class="actions"><button class="secondary" type="button" id="previewExcelBtn" disabled>Excel'i kontrol et</button><button class="primary" type="button" id="importExcelBtn" disabled>Yeni ürünleri yükle</button></div>
   <div id="excelPreview" class="status" role="status">Excel yüklemek için önce yönetici girişi yapın.</div>
 </section>
-<section class="panel"><h2>Kayıtlı ürünler</h2><div class="actions"><button class="secondary" type="button" id="refreshProductsBtn" disabled>Listeyi yenile</button></div><div id="productList" class="empty">Ürünleri görmek için giriş yapın.</div><p class="small">Ürünleri kaydedebilir, yayın durumlarını görebilir ve silebilirsiniz. Fotoğraflar Supabase Storage alanında saklanır. Excel ile toplu aktarım sonraki aşamadadır.</p></section>
 <section class="panel"><h2>Sonraki entegrasyonlar</h2><p class="side-note">Merkezi stok ve sipariş senkronizasyonu için sırayla:</p><ul class="small"><li>Ürün görselleri için güvenli dosya depolama (tamamlandı)</li><li>Trendyol, Hepsiburada, N11 ve idefix ürün aktarımı</li><li>Excel ile toplu ürün aktarımı</li><li>Ürün fotoğraflarını kalıcı depolama (tamamlandı)</li><li>Ürün düzenleme ve toplu güncelleme</li><li>AYS CONCEPT web sitesi ürün yayını</li><li>Ortak stok ve sipariş senkronizasyonu</li></ul></section>
 </aside>
 </div>
@@ -107,6 +115,9 @@
   let editingProductId = null;
   let editingProductData = null;
   let existingImages = [];
+  let allProducts = [];
+  let productsPage = 1;
+  const productsPerPage = 20;
 
   function setStatus(el, message, isError = false) {
     el.textContent = message;
@@ -147,73 +158,97 @@
     return data;
   }
 
+  function renderProductsTable() {
+    const search = ($('productSearch').value || '').trim().toLocaleLowerCase('tr-TR');
+    const filtered = allProducts.filter(p => !search || String(p.name || '').toLocaleLowerCase('tr-TR').includes(search) || String(p.sku || '').toLocaleLowerCase('tr-TR').includes(search));
+    const pageCount = Math.max(1, Math.ceil(filtered.length / productsPerPage));
+    productsPage = Math.min(productsPage, pageCount);
+    const start = (productsPage - 1) * productsPerPage;
+    const pageItems = filtered.slice(start, start + productsPerPage);
+    $('productsPageInfo').textContent = `Sayfa ${productsPage}/${pageCount} · ${filtered.length} ürün`;
+    $('prevProductsPage').disabled = productsPage <= 1;
+    $('nextProductsPage').disabled = productsPage >= pageCount;
+    if (!filtered.length) {
+      productList.className = 'empty';
+      productList.textContent = allProducts.length ? 'Aramanızla eşleşen ürün bulunamadı.' : 'Henüz kayıtlı ürün yok. İlk ürününüzü ekleyebilirsiniz.';
+      return;
+    }
+    productList.className = 'table-wrap';
+    const table = document.createElement('table');
+    table.className = 'product-table';
+    const thead = document.createElement('thead');
+    const headRow = document.createElement('tr');
+    ['SKU','Ürün adı','Stok','Alış (₺)','Satış (₺)','Web sitesi','Trendyol','Hepsiburada','N11','idefix','İşlem'].forEach(label => {
+      const th = document.createElement('th'); th.textContent = label; headRow.appendChild(th);
+    });
+    thead.appendChild(headRow); table.appendChild(thead);
+    const tbody = document.createElement('tbody');
+    pageItems.forEach(p => {
+      const tr = document.createElement('tr');
+      const sku = document.createElement('td'); sku.textContent = p.sku || '-'; tr.appendChild(sku);
+      const name = document.createElement('td'); name.className = 'product-name'; name.textContent = p.name || 'İsimsiz ürün'; tr.appendChild(name);
+      const numberCell = (value, field, step='1') => {
+        const td = document.createElement('td'); const input = document.createElement('input');
+        input.type = 'number'; input.min = '0'; input.step = step; input.value = Number(value || 0); input.dataset.field = field; input.setAttribute('aria-label', field);
+        td.appendChild(input); tr.appendChild(td);
+      };
+      numberCell(p.stock_quantity, 'stock_quantity');
+      numberCell(p.purchase_price, 'purchase_price', '0.01');
+      numberCell(p.sale_price, 'sale_price', '0.01');
+      const channels = Array.isArray(p.marketplace_channels) ? p.marketplace_channels : [];
+      const channelCell = (value, isWeb=false) => {
+        const td = document.createElement('td'); td.className = 'channel-cell'; const input = document.createElement('input'); input.type='checkbox'; input.checked = isWeb ? !!p.is_published : channels.includes(value); input.dataset.channel = value; input.setAttribute('aria-label', value + ' yayın durumu');
+        td.appendChild(input); tr.appendChild(td);
+      };
+      channelCell('website', true); channelCell('trendyol'); channelCell('hepsiburada'); channelCell('n11'); channelCell('idefix');
+      const actions = document.createElement('td'); const actionWrap = document.createElement('div'); actionWrap.className='row-actions';
+      const save = document.createElement('button'); save.type='button'; save.className='primary'; save.textContent='Kaydet';
+      save.addEventListener('click', async () => {
+        if (!currentSession) return;
+        save.disabled = true; save.textContent='Kaydediliyor…';
+        try {
+          const payload = {...p,
+            stock_quantity: Math.max(0, Math.round(Number(tr.querySelector('[data-field="stock_quantity"]').value || 0))),
+            purchase_price: Math.max(0, Number(tr.querySelector('[data-field="purchase_price"]').value || 0)),
+            sale_price: Math.max(0, Number(tr.querySelector('[data-field="sale_price"]').value || 0)),
+            is_published: !!tr.querySelector('[data-channel="website"]').checked,
+            marketplace_channels: ['trendyol','hepsiburada','n11','idefix'].filter(ch => tr.querySelector(`[data-channel="${ch}"]`).checked)
+          };
+          if (payload.is_published && !payload.marketplace_channels.includes('website')) payload.marketplace_channels.push('website');
+          else if (!payload.is_published) payload.marketplace_channels = payload.marketplace_channels.filter(ch => ch !== 'website');
+          await api('/products?id=' + encodeURIComponent(p.id), {method:'PUT', body:JSON.stringify(payload)});
+          Object.assign(p, payload);
+          $('productTableStatus').textContent = `${p.name || p.sku} kaydedildi.`;
+          renderProductsTable();
+        } catch(err) {
+          $('productTableStatus').textContent = 'Kaydedilemedi: ' + err.message;
+          $('productTableStatus').style.color = 'var(--red)';
+          save.disabled = false; save.textContent='Kaydet';
+        }
+      });
+      const edit = document.createElement('button'); edit.type='button'; edit.className='secondary'; edit.textContent='Formda aç'; edit.addEventListener('click', () => editProduct(p));
+      const del = document.createElement('button'); del.type='button'; del.className='secondary'; del.textContent='Sil';
+      del.addEventListener('click', async () => {
+        if (!confirm((p.name || 'Bu ürünü') + ' silmek istediğinize emin misiniz?')) return;
+        del.disabled = true;
+        try { await api('/products?id=' + encodeURIComponent(p.id), {method:'DELETE'}); await loadProducts(); $('productTableStatus').textContent = 'Ürün silindi.'; }
+        catch(err) { $('productTableStatus').textContent = 'Silinemedi: ' + err.message; $('productTableStatus').style.color = 'var(--red)'; del.disabled = false; }
+      });
+      actionWrap.append(save, edit, del); actions.appendChild(actionWrap); tr.appendChild(actions);
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody); productList.replaceChildren(table);
+    $('productTableStatus').style.color='';
+  }
+
   async function loadProducts() {
     productList.className = 'empty';
     productList.textContent = 'Ürünler yükleniyor...';
     try {
       const data = await api('/products');
-      const products = Array.isArray(data) ? data : (data.products || data.data || []);
-      if (!products.length) {
-        productList.className = 'empty';
-        productList.textContent = 'Henüz kayıtlı ürün yok. İlk ürününüzü ekleyebilirsiniz.';
-        return;
-      }
-      productList.className = '';
-      productList.replaceChildren();
-      products.forEach((p) => {
-        const card = document.createElement('div');
-        card.style.cssText = 'border:1px solid var(--line);border-radius:9px;padding:12px;margin-top:9px;background:#fff';
-        const title = document.createElement('strong');
-        title.textContent = p.name || 'İsimsiz ürün';
-        const details = document.createElement('div');
-        details.className = 'small';
-        const channels = Array.isArray(p.marketplace_channels) ? p.marketplace_channels.join(', ') : '';
-        const dimensions = [p.width_cm, p.height_cm, p.depth_cm].some(v => Number(v) > 0)
-          ? ` · Ölçü: ${p.width_cm || 0} × ${p.height_cm || 0} × ${p.depth_cm || 0} cm` : '';
-        const publication = document.createElement('div');
-        publication.className = 'small';
-        publication.style.fontWeight = '700';
-        publication.style.color = p.is_published ? 'var(--green)' : 'var(--muted)';
-        publication.textContent = p.is_published ? '● Web sitesinde yayında' : '● Taslak – web sitesinde görünmüyor';
-        details.textContent =
-          'SKU: ' + (p.sku || '-') +
-          ' · Barkod: ' + (p.barcode || '-') +
-          ' · Marka: ' + (p.brand || '-') +
-          ' · Kategori: ' + (p.category || '-') +
-          ' · Renk: ' + (p.color || '-') +
-          ' · Beden/Ölçü: ' + (p.size_option || '-') +
-          dimensions +
-          ' · Ağırlık: ' + (p.weight_g ?? 0) + ' g' +
-          ' · Desi: ' + (p.desi ?? 0) +
-          ' · KDV: %' + (p.vat_rate ?? 20) +
-          ' · Stok: ' + (p.stock_quantity ?? 0) +
-          ' · Kritik stok: ' + (p.critical_stock ?? 2) +
-          ' · Alış: ' + Number(p.purchase_price || 0).toLocaleString('tr-TR') + ' TL' +
-          ' · Satış: ' + Number(p.sale_price || 0).toLocaleString('tr-TR') + ' TL' +
-          (channels ? ' · Kanallar: ' + channels : '');
-        const edit = document.createElement('button');
-        edit.type = 'button';
-        edit.className = 'secondary';
-        edit.textContent = 'Düzenle';
-        edit.style.marginTop = '9px';
-        edit.addEventListener('click', () => editProduct(p));
-
-        const del = document.createElement('button');
-        del.type = 'button';
-        del.className = 'secondary';
-        del.textContent = 'Sil';
-        del.style.marginTop = '9px';
-        del.addEventListener('click', async () => {
-          if (!confirm((p.name || 'Bu ürünü') + ' silmek istediğinize emin misiniz?')) return;
-          try {
-            await api('/products?id=' + encodeURIComponent(p.id), { method: 'DELETE' });
-            await loadProducts();
-            setStatus(formStatus, 'Ürün silindi.');
-          } catch (err) { setStatus(formStatus, err.message, true); }
-        });
-        card.append(title, publication, details, edit, del);
-        productList.appendChild(card);
-      });
+      allProducts = Array.isArray(data) ? data : (data.products || data.data || []);
+      productsPage = 1;
+      renderProductsTable();
     } catch (err) {
       productList.className = 'empty';
       productList.textContent = 'Ürünler alınamadı: ' + err.message;
@@ -537,6 +572,9 @@
     setStatus(formStatus, 'Oturum kapatıldı.');
   });
   refreshBtn.addEventListener('click', loadProducts);
+  $('productSearch').addEventListener('input', () => { productsPage = 1; renderProductsTable(); });
+  $('prevProductsPage').addEventListener('click', () => { productsPage = Math.max(1, productsPage - 1); renderProductsTable(); });
+  $('nextProductsPage').addEventListener('click', () => { productsPage += 1; renderProductsTable(); });
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
