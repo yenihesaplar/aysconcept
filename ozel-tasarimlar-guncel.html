@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4b2d1a">
+<meta name="description" content="AYS CONCEPT ile fotoğraflarınızı kişiye özel 3D figürlere ve anlamlı tasarımlara dönüştürün.">
+<title>Özel Tasarımlar | AYS CONCEPT</title>
+<style>
+:root{--brown:#4b2d1a;--brown2:#70472b;--gold:#c8954b;--cream:#fbf7f1;--ink:#2d1c12;--muted:#766657;--line:#e9ded1;--white:#fffdf9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+.topline{background:var(--brown);color:#fff;text-align:center;padding:9px 16px;font-size:12px;letter-spacing:.35px}
+header{height:82px;background:var(--white);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,76px);gap:24px;position:sticky;top:0;z-index:10;box-shadow:0 3px 18px #38200c0b}
+.brand img{width:174px;max-height:68px;object-fit:contain}.nav{display:flex;align-items:center;gap:30px;font-size:14px;font-weight:700}.nav a{padding:11px 0;border-bottom:2px solid transparent}.nav a:hover,.nav a.current{border-color:var(--gold);color:var(--brown2)}.menu{display:none;border:0;background:none;color:var(--brown);font-size:27px}
+.hero{max-width:1500px;margin:0 auto;padding:34px clamp(18px,4vw,56px) 38px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;min-height:490px;background:radial-gradient(ellipse at 18% 35%,#f2e2d0 0,transparent 48%)}
+.hero-visual{position:relative;min-width:0}.hero-visual img{width:100%;height:390px;object-fit:cover;object-position:44% center;border-radius:22px;box-shadow:0 16px 42px #4b2d1a20}.visual-tag{position:absolute;left:18px;bottom:18px;background:#fffdf2ed;color:var(--brown);border:1px solid #fff;border-radius:30px;padding:10px 16px;font-size:12px;font-weight:700;box-shadow:0 4px 18px #4b2d1a18}
+.eyebrow{color:var(--brown2);font-size:12px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase}.hero h1{font:500 clamp(38px,5vw,64px)/1.03 Georgia,serif;color:var(--brown);margin:13px 0 18px}.gold-line{width:130px;height:3px;background:linear-gradient(90deg,var(--gold),#f1d69b);border-radius:5px;margin:0 0 20px}.hero p{font:18px/1.7 Georgia,serif;color:#5e4938;max-width:540px;margin:0 0 24px}.btn{display:inline-flex;align-items:center;gap:12px;background:var(--brown);color:white;padding:15px 25px;border-radius:30px;font-size:14px;font-weight:700;box-shadow:0 7px 18px #4b2d1a20;transition:.2s}.btn:hover{background:var(--brown2);transform:translateY(-2px)}
+.section{padding:56px clamp(18px,4vw,60px)}.section.alt{background:#f5ece2}.section-heading{text-align:center;margin:0 auto 32px}.section-heading .eyebrow{margin-bottom:9px}.section-heading h2{font:500 clamp(28px,3.5vw,40px) Georgia,serif;color:var(--brown);margin:0 0 10px}.section-heading p{color:var(--muted);font-size:15px;line-height:1.6;margin:0 auto;max-width:680px}
+.examples{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1440px;margin:0 auto}.example{background:#fff;border:1px solid #efe5da;border-radius:17px;overflow:hidden;box-shadow:0 7px 22px #51351b0c}.example img{width:100%;aspect-ratio:4/5;height:auto;object-fit:contain;background:linear-gradient(145deg,#fbf3e8,#ead9c6);padding:8px}.example:nth-child(1) img{object-position:45% center}.example:nth-child(2) img{object-position:center 35%}.example:nth-child(3) img{object-position:center 55%}.example-copy{padding:18px 19px 20px}.example-copy span{color:#9a713d;font-size:11px;letter-spacing:1.2px;font-weight:800;text-transform:uppercase}.example-copy h3{font:500 22px Georgia,serif;color:var(--brown);margin:7px 0}.example-copy p{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:1100px;margin:0 auto}.step{text-align:center;padding:12px 18px}.step-icon{width:64px;height:64px;margin:0 auto 15px;border:1px solid #e4c99e;background:#fffaf3;border-radius:50%;display:grid;place-items:center;color:var(--brown2);font-size:27px}.step b{display:block;color:var(--brown);font:500 20px Georgia,serif;margin-bottom:8px}.step p{color:var(--muted);font-size:14px;line-height:1.65;margin:0}
+.form-wrap{max-width:1180px;margin:0 auto;background:#fff;border:1px solid #efe5da;border-radius:22px;box-shadow:0 10px 32px #51351b12;display:grid;grid-template-columns:.78fr 1.22fr;overflow:hidden}.form-photo{min-height:570px;background:#e9d8c6}.form-photo img{width:100%;height:100%;object-fit:cover;object-position:center}.form-content{padding:clamp(24px,4vw,46px)}.form-content h2{font:500 clamp(27px,3vw,36px) Georgia,serif;color:var(--brown);margin:0 0 9px}.form-intro{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 24px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:700;color:#654b36}.field input,.field textarea,.field select{width:100%;border:1px solid #dfd1c3;border-radius:9px;background:#fffdfb;padding:13px 14px;font:14px Arial;color:var(--ink);outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c8954b1c}.field textarea{min-height:118px;resize:vertical}.upload{border:1px dashed #c8a779;background:#fffaf4;border-radius:12px;padding:17px}.upload input{border:0;padding:8px 0 0;background:transparent}.upload small{display:block;color:var(--muted);line-height:1.5;margin-top:6px}.consent{display:flex;align-items:flex-start;gap:9px;color:var(--muted);font-size:12px;line-height:1.5;margin:17px 0}.consent input{margin-top:2px;accent-color:var(--brown)}.submit{width:100%;border:0;cursor:pointer;justify-content:center}.form-note{font-size:12px;color:#8b7764;line-height:1.5;margin:12px 0 0}.status{display:none;margin-top:14px;padding:12px;border-radius:8px;font-size:13px;line-height:1.5}.status.show{display:block}.status.error{background:#fff1ed;color:#8b3422}.status.ok{background:#eef8ef;color:#245b30}
+footer{background:#382114;color:#f8eee2;padding:36px clamp(20px,5vw,75px) 18px}.footer-inner{max-width:1300px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}.footer-logo{width:160px;max-height:70px;object-fit:contain;filter:brightness(0) invert(1);opacity:.95}.footer-note{font:italic 17px Georgia,serif;color:#e8d8c7}.footer-links{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:#ead9c7}.copyright{border-top:1px solid #ffffff2b;margin-top:25px;padding-top:15px;text-align:center;font-size:12px;color:#d8c8b8}
+@media(max-width:1050px){.examples{grid-template-columns:repeat(2,minmax(0,1fr))}}\n@media(max-width:850px){.nav{gap:17px}.hero{gap:26px}.hero-visual img{height:340px}.form-wrap{grid-template-columns:1fr}.form-photo{min-height:280px;max-height:340px}.form-photo img{object-position:center 35%}}
+@media(max-width:650px){header{height:70px}.brand img{width:145px}.menu{display:block}.nav{display:none;position:absolute;top:70px;left:0;right:0;background:var(--white);padding:14px 22px 22px;flex-direction:column;align-items:flex-start;gap:6px;box-shadow:0 10px 18px #0001}.nav.open{display:flex}.hero{grid-template-columns:1fr;padding-top:22px;gap:24px}.hero-visual{order:2}.hero-visual img{height:280px}.hero-copy{order:1}.hero h1{font-size:43px}.hero p{font-size:16px}.section{padding:42px 16px}.examples{grid-template-columns:1fr;gap:16px}.example img{height:250px}.steps{grid-template-columns:1fr;gap:16px}.step{padding:8px 12px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.form-content{padding:24px 18px}.footer-inner{justify-content:center;text-align:center}.footer-links{justify-content:center}}
+</style>
+</head>
+<body>
+<div class="topline">✦ Kişiye Özel Tasarımlar &nbsp; • &nbsp; Fotoğrafınızdan 3D Model &nbsp; • &nbsp; Özgün Hediye ve Dekor Ürünleri</div>
+<header>
+ <a class="brand" href="index.html" aria-label="AYS CONCEPT ana sayfa"><img src="ays-concept-logo.png" alt="AYS CONCEPT"></a>
+ <button class="menu" aria-label="Menüyü aç" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+ <nav class="nav"><a href="index.html">Ana Sayfa</a><a href="urunler.html">Ürünler</a><a class="current" href="ozel-tasarimlar.html">Özel Tasarımlar</a><a href="index.html#hakkimizda">Hakkımızda</a><a href="index.html#iletisim">İletişim</a></nav>
+</header>
+<main>
+<section class="hero">
+ <div class="hero-visual"><img src="ozel-tasarimlar-assets/ozel-tasarim-hero.webp" alt="Fotoğraftan kişiye özel 3D çift figürü örneği"><span class="visual-tag">Fotoğrafınızdan size özel tasarım</span></div>
+ <div class="hero-copy"><div class="eyebrow">AYS CONCEPT • KİŞİYE ÖZEL ÜRETİM</div><h1>Fotoğrafınızdan Size Özel 3D Tasarım</h1><div class="gold-line"></div><p>Sevdiğiniz insanları, unutulmaz anılarınızı ve hayalinizdeki tasarımları size özel figürlere dönüştürelim. Fotoğrafınızı ve fikrinizi paylaşın; birlikte size özel bir tasarım oluşturalım.</p><a class="btn" href="#talep-formu">Kendi Tasarımını Oluştur <span>›</span></a></div>
+</section>
+<section class="section alt" id="ornekler">
+ <div class="section-heading"><div class="eyebrow">HAYALDEN ÜRÜNE</div><h2>Bir Fotoğraf, Size Özel Bir Hatıra</h2><p>Fotoğraflardan ilham alan kişiselleştirilmiş tasarım örneklerimizi keşfedin. Her çalışma, talebinize göre ayrıca değerlendirilir.</p></div>
+ <div class="examples">
+  <article class="example"><img src="ozel-tasarimlar-assets/cift-fotograftan-figur.webp" alt="Çift fotoğrafından kişiye özel figür örneği"><div class="example-copy"><span>Örnek çalışma</span><h3>Çift Figürü Tasarımı</h3><p>Birlikte çekilmiş özel bir fotoğraf, size ait sevimli bir figür fikrine dönüşebilir.</p></div></article>
+  <article class="example"><img src="ozel-tasarimlar-assets/erkek-fotograftan-figur.webp" alt="Kişi fotoğrafından kişiye özel figür örneği"><div class="example-copy"><span>Örnek çalışma</span><h3>Kişiye Özel Figür</h3><p>Kişinin tarzını ve sevdiği detayları yansıtan özgün bir figür tasarımı.</p></div></article>
+  <article class="example"><img src="ozel-tasarimlar-assets/aile-fotograftan-heykel.webp" alt="Aile fotoğrafından kişiye özel aile heykeli örneği"><div class="example-copy"><span>Örnek çalışma</span><h3>Aile Tasarımı</h3><p>Aile fotoğrafınızdan ilham alan, anlamlı ve dekoratif bir hatıra tasarımı.</p></div></article>
+  <article class="example"><img src="ozel-tasarimlar-assets/bebek-fotograftan-figur.webp" alt="Emekleyen bebek fotoğrafından kişiye özel 3D figür örneği"><div class="example-copy"><span>Örnek çalışma</span><h3>Bebek Figürü</h3><p>Bebeğinizin sevimli bir anını, fotoğrafından ilham alan özel bir figüre dönüştürelim.</p></div></article>
+ </div></article>
+  <article class="example"><img src="ozel-tasarimlar-assets/erkek-fotograftan-figur.webp" alt="Erkek portresinden kişiye özel chibi figür örneği"><div class="example-copy"><span>Örnek çalışma</span><h3>Kişiye Özel Figür</h3><p>Kişinin tarzını ve sevdiği detayları yansıtan özgün bir figür tasarımı.</p></div></article>
+  <article class="example"><img src="ozel-tasarimlar-assets/aile-fotograftan-heykel.webp" alt="Aile fotoğrafından kişiye özel aile heykeli örneği"><div class="example-copy"><span>Örnek çalışma</span><h3>Aile Tasarımı</h3><p>Aile fotoğrafınızdan ilham alan, anlamlı ve dekoratif bir hatıra tasarımı.</p></div></article>
+ </div>
+</section>
+<section class="section">
+ <div class="section-heading"><div class="eyebrow">ÜÇ BASİT ADIM</div><h2>Nasıl Çalışıyoruz?</h2><p>Fikrinizi paylaşmanız yeterli. Tasarımın detaylarını birlikte netleştiriyoruz.</p></div>
+ <div class="steps"><div class="step"><div class="step-icon">◎</div><b>1. Fotoğrafınızı Gönderin</b><p>Hayal ettiğiniz ürünü anlatın ve ilham aldığınız fotoğrafları ekleyin.</p></div><div class="step"><div class="step-icon">◇</div><b>2. Tasarımınızı Hazırlayalım</b><p>İsteğinizi inceleyelim; uygun tasarım, ölçü ve üretim detaylarını sizinle görüşelim.</p></div><div class="step"><div class="step-icon">✧</div><b>3. Size Özel Üretelim</b><p>Detaylarda anlaştıktan sonra tasarımınızı üretim aşamasına taşıyalım.</p></div></div>
+</section>
+<section class="section alt" id="talep-formu">
+ <div class="form-wrap">
+  <div class="form-photo"><img src="ozel-tasarimlar-assets/erkek-fotograftan-figur.webp" alt="Kişiye özel 3D figür tasarım örneği"></div>
+  <div class="form-content"><div class="eyebrow">FİKRİNİZİ BİZİMLE PAYLAŞIN</div><h2>Özel Tasarım Talep Formu</h2><p class="form-intro">Nasıl bir ürün hayal ettiğinizi anlatın. Talebinizi inceleyip sizinle iletişime geçelim.</p>
+   <form id="customRequestForm" enctype="multipart/form-data">
+    <div class="fields">
+     <div class="field"><label for="fullName">Ad Soyad *</label><input id="fullName" name="fullName" autocomplete="name" required placeholder="Adınız ve soyadınız"></div>
+     <div class="field"><label for="phone">Telefon *</label><input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="05xx xxx xx xx"></div>
+     <div class="field full"><label for="email">E-posta *</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="ornek@eposta.com"></div>
+     <div class="field full"><label for="designType">Nasıl bir tasarım istiyorsunuz?</label><select id="designType" name="designType"><option value="">Bir tasarım türü seçin (isteğe bağlı)</option><option>Tek kişi figürü</option><option>Çift figürü</option><option>Aile tasarımı</option><option>Evcil hayvan figürü</option><option>Özel dekoratif ürün</option><option>Diğer</option></select></div>
+     <div class="field full"><label for="details">Hayalinizdeki tasarımı anlatın *</label><textarea id="details" name="details" required placeholder="Figürün duruşu, kıyafetleri, istediğiniz ölçü veya diğer detaylar..."></textarea></div>
+     <div class="field full upload"><label for="photos">Fotoğraflarınızı ekleyin</label><input id="photos" name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple><small>JPG, PNG veya WEBP. En fazla 5 fotoğraf seçebilirsiniz. Mümkünse net ve iyi ışıkta çekilmiş fotoğraflar ekleyin.</small></div>
+    </div>
+    <label class="consent"><input type="checkbox" id="privacy" required><span>Talebimin değerlendirilmesi ve benimle iletişime geçilmesi amacıyla bilgilerimin işlenmesine ilişkin <a href="kvkk-aydinlatma.html" target="_blank" rel="noopener" style="text-decoration:underline">KVKK Aydınlatma Metni</a>'ni okudum. *</span></label>
+    <button class="btn submit" type="submit">Tasarım Talebimi Gönder <span>➤</span></button>
+    <p class="form-note">* Zorunlu alanlar. Fotoğraflarınız yalnızca tasarım talebinizi değerlendirmek amacıyla kullanılacaktır.</p>
+    <div class="status error" id="formStatus" role="status"></div>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="footer-inner"><a href="index.html"><img class="footer-logo" src="ays-concept-logo.png" alt="AYS CONCEPT"></a><div class="footer-note">Hayalinizdeki Tasarımları<br>Gerçeğe Dönüştürüyoruz.</div><div class="footer-links"><a href="index.html">Ana Sayfa</a><a href="urunler.html">Ürünler</a><a href="index.html#iletisim">İletişim</a><a href="https://www.instagram.com/ays.concept_/" target="_blank" rel="noopener">Instagram</a></div></div><div class="copyright">© 2026 AYS CONCEPT. Tüm hakları saklıdır.</div></footer>
+<script>
+const form=document.getElementById('customRequestForm');
+const statusBox=document.getElementById('formStatus');
+const photoInput=document.getElementById('photos');
+photoInput.addEventListener('change',()=>{if(photoInput.files.length>5){photoInput.value='';statusBox.textContent='En fazla 5 fotoğraf seçebilirsiniz.';statusBox.className='status error show';}});
+form.addEventListener('submit',async(e)=>{
+ e.preventDefault();statusBox.textContent='';statusBox.className='status';
+ if(photoInput.files.length>5){statusBox.textContent='En fazla 5 fotoğraf seçebilirsiniz.';statusBox.className='status error show';return;}
+ // Güvenli e-posta/medya aktarımı için Cloudflare Worker uç noktası henüz bağlanmadı.
+ statusBox.textContent='Form tasarımı hazır. Talebinizin e-posta ile güvenli biçimde gönderilebilmesi için sunucu bağlantısı henüz kurulmadı. Bu bağlantı tamamlandığında form aktif olacaktır.';
+ statusBox.className='status error show';
+});
+</script>
+</body></html>
