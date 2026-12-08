@@ -76,12 +76,82 @@ const form=document.getElementById('customRequestForm');
 const statusBox=document.getElementById('formStatus');
 const photoInput=document.getElementById('photos');
 photoInput.addEventListener('change',()=>{if(photoInput.files.length>5){photoInput.value='';statusBox.textContent='En fazla 5 fotoğraf seçebilirsiniz.';statusBox.className='status error show';}});
-form.addEventListener('submit',async(e)=>{
- e.preventDefault();statusBox.textContent='';statusBox.className='status';
- if(photoInput.files.length>5){statusBox.textContent='En fazla 5 fotoğraf seçebilirsiniz.';statusBox.className='status error show';return;}
- // Güvenli e-posta/medya aktarımı için Cloudflare Worker uç noktası henüz bağlanmadı.
- statusBox.textContent='Form tasarımı hazır. Talebinizin e-posta ile güvenli biçimde gönderilebilmesi için sunucu bağlantısı henüz kurulmadı. Bu bağlantı tamamlandığında form aktif olacaktır.';
- statusBox.className='status error show';
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  statusBox.textContent = '';
+  statusBox.className = 'status';
+
+  if (!form.reportValidity()) return;
+  if (photoInput.files.length > 5) {
+    statusBox.textContent = 'En fazla 5 fotoğraf seçebilirsiniz.';
+    statusBox.className = 'status error show';
+    return;
+  }
+
+  const selectedFiles = Array.from(photoInput.files);
+  const maxEach = 5 * 1024 * 1024;
+  const maxTotal = 12 * 1024 * 1024;
+  const total = selectedFiles.reduce((sum, file) => sum + file.size, 0);
+
+  if (selectedFiles.some(file => !['image/jpeg', 'image/png', 'image/webp'].includes(file.type))) {
+    statusBox.textContent = 'Yalnızca JPG, PNG veya WEBP fotoğrafları ekleyebilirsiniz.';
+    statusBox.className = 'status error show';
+    return;
+  }
+  if (selectedFiles.some(file => file.size > maxEach) || total > maxTotal) {
+    statusBox.textContent = 'Her fotoğraf en fazla 5 MB, tüm fotoğraflar toplam 12 MB olmalıdır.';
+    statusBox.className = 'status error show';
+    return;
+  }
+
+  const toBase64 = file => new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(',')[1]);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+
+  const submitButton = form.querySelector('button[type="submit"]');
+  submitButton.disabled = true;
+  submitButton.textContent = 'Gönderiliyor...';
+
+  try {
+    const photos = await Promise.all(selectedFiles.map(async file => ({
+      name: file.name,
+      type: file.type,
+      content: await toBase64(file)
+    })));
+
+    const payload = {
+      fullName: form.fullName.value,
+      phone: form.phone.value,
+      email: form.email.value,
+      designType: form.designType.value,
+      details: form.details.value,
+      photos,
+      website: ''
+    };
+
+    const response = await fetch('https://api.aysconcept.com.tr/custom-design-request', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const result = await response.json();
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || 'Talep gönderilemedi.');
+    }
+
+    statusBox.textContent = 'Talebiniz başarıyla iletildi! Formunuz bize ulaştı. En kısa sürede sizinle iletişime geçeceğiz. AYS CONCEPT’i tercih ettiğiniz için teşekkür ederiz.';
+    statusBox.className = 'status ok show';
+    form.reset();
+  } catch (error) {
+    statusBox.textContent = error.message || 'Bir bağlantı hatası oluştu. Lütfen tekrar deneyin.';
+    statusBox.className = 'status error show';
+  } finally {
+    submitButton.disabled = false;
+    submitButton.innerHTML = 'Tasarım Talebimi Gönder <span>➤</span>';
+  }
 });
 </script>
 </body></html>
